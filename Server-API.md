@@ -33,7 +33,7 @@
 
 ### 動作
 
-説明不要するまでもないので割愛。
+説明するまでもないので割愛。
 
 
 # pickMenuItemsForSearchPane
