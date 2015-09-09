@@ -11,14 +11,12 @@
         status: String,    // 認証結果 (を示すコード) *1
         user: {            // *2
             account:    String,    // ユーザアカウントに対応する一意な ID
+            department: String,    // このユーザが所属する部署のユニークな ID
             permission: String,    // *3
             medical:    Bool,      // このユーザは薬剤の発注権限を持っているか?
             urgency:    Bool,      // このユーザは緊急発注権限を持っているか?
             approval:   Bool,      // このユーザは承認権限を持っているか?
-            department: {
-                code: String,    // このユーザが所属する部署のユニークなコード
-                name: String     // このユーザが所属する部署の名前
-            ｝
+        }
     ｝
 
 1. 以下の値を取る
