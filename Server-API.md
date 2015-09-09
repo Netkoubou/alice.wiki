@@ -15,7 +15,6 @@
         status: String,    // 認証結果 (を示すコード) *1
         user: {            // *2
             account:    String,    // ユーザアカウントに対応する一意な ID
-            department: String,    // このユーザが所属する部署の一意な ID
             permission: String,    // *3
             medical:    Bool,      // このユーザは薬剤の発注権限を持っているか?
             urgency:    Bool,      // このユーザは緊急発注権限を持っているか?
