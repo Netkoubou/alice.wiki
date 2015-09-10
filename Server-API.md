@@ -106,3 +106,4 @@ account で示されるユーザの所属する部署の ID (code) と名前 (na
 ##### traders
 
 account で示されるユーザが所属する部署の発注先となる全販売元の ID (code) と名前 (name)。
+
