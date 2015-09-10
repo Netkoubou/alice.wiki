@@ -1,7 +1,7 @@
 * [authenticateUser](#authenticateUser)
 * [pickMenuItemsForSearchPane](#pickMenuItemsForSearchPane)
 
-# <a name="authenticateUser>authenticateUser
+# <a name="authenticateUser">authenticateUser
 ### 概要
 
 ログイン時のユーザ認証。
