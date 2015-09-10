@@ -1,3 +1,6 @@
+* [authenticateUser](#authenticateUser)
+* [pickMenuItemsForSearchPane](#pickMenuItemsForSearchPane)
+
 # authenticateUser
 ### 概要
 
