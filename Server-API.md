@@ -39,7 +39,7 @@
 説明するまでもないので割愛。
 
 
-# <a name="pickMenuItemsForSearchPane>pickMenuItemsForSearchPane
+# <a name="pickMenuItemsForSearchPane">pickMenuItemsForSearchPane
 
 ### 概要
 
