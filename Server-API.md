@@ -23,6 +23,7 @@
         status: String,    // 認証結果 (を示すコード) *1
         user: {            // *2
             account:    String,    // ユーザのアカウント
+            name:       String,    // ユーザの本名
             permission: String,    // *3
             medical:    Bool,      // このユーザは薬剤の発注権限を持っているか?
             urgency:    Bool,      // このユーザは緊急発注権限を持っているか?
@@ -48,12 +49,11 @@
 ### 概要
 
 通常 / 緊急 / 薬剤発注ページの検索ペインにある、
-以下の 4 つのプルダウンメニューの作成用。
+以下の 3 つのプルダウンメニューの作成用。
 
-1. 分類 (class)
+1. 部門診療科(department)
 2. 品目 (category)
-3. 診療科(department)
-4. 販売元 (trader)
+3. 販売元 (trader)
 
 それぞれのメニューの項目を返す。
 
@@ -66,18 +66,16 @@
 ### 出力
 
     {
-        classes:    [{
-            code: String,    // 個々の分類項目に割り当てられた ID
-            name: String     // その分類項目の名称 (表示用)
+        departments: [{
+            code: String,    // 個々の部門診療科に割り当てられた ID
+            name: String     // その部門診療科の名称 (表示用)
         }],
+
         categories: [{ 
             code: String,    // 個々の品目に割り当てられた ID
             name: String     // その品目の名称 (表示用)
         }],
-        departments: [{
-            code: String,    // 個々の部署に割り当てられた ID
-            name: String     // その部署の名称 (表示用)
-        }],
+
         traders: [{
             code: String,    // 個々の販売元に割り当てられた ID
             name: String     // その販売元の名称 (表示用)
@@ -89,26 +87,16 @@
 
 以下のようにして、出力する値それぞれを決定する。
 
-##### classes
+##### departments
 
-account で示されるユーザの所属する部署が発注できる (部署に紐付いた)、
-全商品それぞれの分類の ID (code) と名前 (name)。
+ユーザの所属する部門診療科 (ユーザの所属が SPD 以外)、
+若しくは発注を代理できる部門診療科 (ユーザの所属が SPD の場合) の、
+ID (code) と名前 (name)。
 
 ##### categories
 
 account で示されるユーザの所属する部署が発注できる (部署に紐付いた)、
 全商品それぞれの品目の ID (code) と名前 (name)。
-
-##### departments
-
-###### account で示されるユーザの所属部署が SPD の場合
-
-発注を許可された全部署の ID (code) と名前 (name)。
-
-###### account で示されるユーザの所属部署が SPD 以外の場合
-
-account で示されるユーザの所属する部署の ID (code) と名前 (name)。
-つまり、この場合要素数が 1 個の配列を返す。
 
 ##### traders
 
@@ -126,10 +114,9 @@ account で示されるユーザが所属する部署の発注先となる、
 ### 入力
 
     {
-        order_type:      String,    // 発注形態 *1
-        class_code:      String,    // 商品の分類の ID
+        order_type:      String,    // 発注種別 *1
+        department_code: String,    // 商品を発注可能な部門診療科の ID
         category_code:   String,    // 商品の品目の ID
-        department_code: String,    // 商品を発注可能な部署の ID
         trader_code:     String,    // 商品の販売元の ID
         search_text:     String     // 商品を自由に検索するためのテキスト
     }
@@ -160,11 +147,10 @@ account で示されるユーザが所属する部署の発注先となる、
 以下の条件全てに合致する (つまり AND で結合される) 商品を検索して、返す。
 
 1. order_type の発注形態で取り扱うことができ、
-2. 且つ class_code が示す分類で、
+2. 且つ partment_code が示す部門診療科が発注可能で、
 3. 且つ category_code が示す品目に所属し、
-4. 且つ partment_code が示す部署が発注可能で、
-5. 且つ trader_code が示す販売元が取り扱っていて、
-6. 更に search_text のテキストを (データの何れかに) 含んでいる
+4. 且つ trader_code が示す販売元が取り扱っていて、
+5. 更に search_text のテキストを (データの何れかに) 含んでいる
 
 条件が空の場合は、検索条件から外れる。
 
@@ -178,7 +164,8 @@ account で示されるユーザが所属する部署の発注先となる、
 #### 入力
 
     {
-        type:       String,    // *1
+        type:       String,    // 発注種別*1
+        department: String,    // 発注元 (支払い元) となる部門診療科
         originator: String,    // 作成者 (ユーザのアカウント)
         trader:     String,    // 発注先となる販売元
         finalists: [{
