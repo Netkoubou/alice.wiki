@@ -1,6 +1,7 @@
 * [authenticateUser](#authenticateUser)
 * [pickMenuItemsForSearchPane](#pickMenuItemsForSearchPane)
 * [searchCandidates](#searchCandidates)
+* [registerOrder](#registerOrder)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -156,7 +157,7 @@ account で示されるユーザが所属する部署の発注先となる、
 
 ### 動作
 
-以下の条件全てに合致する (つまり AND で結合される) 商品を検索する。
+以下の条件全てに合致する (つまり AND で結合される) 商品を検索して、返す。
 
 1. order_type の発注形態で取り扱うことができ、
 2. 且つ class_code が示す分類で、
@@ -166,3 +167,43 @@ account で示されるユーザが所属する部署の発注先となる、
 6. 更に search_text のテキストを (データの何れかに) 含んでいる
 
 条件が空の場合は、検索条件から外れる。
+
+
+# <a name="registerOrder">registerOrder
+### 概要
+
+新規作成した発注を DB に登録する。
+
+
+#### 入力
+
+    {
+        type:       String,    // *1
+        originator: String,    // 作成者 (ユーザのアカウント)
+        trader:     String,    // 発注先となる販売元
+        finalists: [{
+            code:     String,  // 発注する商品の ID
+            quantity: Int,     // 発注する商品の数量
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * `ORDINARY_ORDER`: 通常発注
+    * `URGENCY_ORDER`: 緊急発注
+    * `MEDS_ORDER`: 薬剤発注
+
+
+#### 出力
+    {
+        status: Bool,
+        description: String
+    }
+
+
+#### 動作
+
+DB への登録に成功したら status は 0。
+その場合、description は省略しても良い。
+
+何らかの理由で失敗した場合、status は非 0、
+descirption に失敗した理由 (を説明する文字列) が入る。
