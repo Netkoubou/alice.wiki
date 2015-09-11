@@ -22,8 +22,8 @@
     {
         status: String,    // 認証結果 (を示すコード) *1
         user: {            // *2
-            account:    String,    // ユーザのアカウント
-            name:       String,    // ユーザの本名
+            code:       String,    // ユーザコード (ID)
+            name:       String,    // ユーザアカウント (表示用)
             permission: String,    // *3
             medical:    Bool,      // このユーザは薬剤の発注権限を持っているか?
             urgency:    Bool,      // このユーザは緊急発注権限を持っているか?
@@ -60,7 +60,7 @@
 
 ### 入力
 
-    { account: String }
+    { user_code: String }
 
 
 ### 出力
@@ -89,7 +89,7 @@
 
 ##### departments
 
-ユーザの所属する部門診療科 (ユーザの所属が SPD 以外)、
+(user_code が示す) ユーザの所属する部門診療科 (ユーザの所属が SPD 以外)、
 若しくは発注を代理できる部門診療科 (ユーザの所属が SPD の場合) の、
 ID (code) と名前 (name)。
 
@@ -133,8 +133,10 @@ account で示されるユーザが所属する部署の発注先となる、
             code: String,    // 発注候補である商品の ID
             name: String,    // 発注候補である商品の名前 (表示用)
          },
+
          maker: String,      // 発注候補である商品のメーカ (表示用)
          price: Float,       // 発注候補である商品の単価
+
          trader: {
             code: String,    // 発注候補である商品の販売元の ID
             name: String,    // 発注候補である商品の販売元の名前 (表示用)
