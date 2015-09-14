@@ -164,7 +164,7 @@ ID (code) と名前 (name)。
 新規作成した発注を DB に登録する。
 
 
-#### 入力 - POST
+### 入力 - POST
 
     {
         type:       String,    // 発注種別*1
@@ -183,14 +183,14 @@ ID (code) と名前 (name)。
     * `MEDS_ORDER`: 薬剤発注
 
 
-#### 出力
+### 出力
     {
         status: Bool,
         description: String
     }
 
 
-#### 動作
+### 動作
 
 DB への登録に成功したら status は 0。
 その場合、description は省略しても良い。
