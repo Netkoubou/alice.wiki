@@ -36,8 +36,8 @@
     * `FAILED`  : 認証失敗
 2. 認証失敗時には、値は空で良い
 3. 以下の値を取る
-    * `PRIVILEGE': 特権ユーザ
-    * `ORDINARY': 一般ユーザ
+    * `PRIVILEGE`: 特権ユーザ
+    * `ORDINARY`: 一般ユーザ
 
 
 ### 動作
