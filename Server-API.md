@@ -32,12 +32,12 @@
     ｝
 
 1. 以下の何れかの値を取る
-    * `SUCCESS` : 認証成功
-    * `FAILED`  : 認証失敗
+    * 'SUCCESS' : 認証成功
+    * 'FAILED'  : 認証失敗
 2. 認証失敗時には、値は空で良い
 3. 以下の値を取る
-    * `PRIVILEGE`: 特権ユーザ
-    * `ORDINARY`: 一般ユーザ
+    * 'PRIVILEGE': 特権ユーザ
+    * 'ORDINARY': 一般ユーザ
 
 
 ### 動作
@@ -178,9 +178,9 @@ ID (code) と名前 (name)。
     }
 
 1. 以下の何れかの値を取る
-    * `ORDINARY_ORDER`: 通常発注
-    * `URGENCY_ORDER`: 緊急発注
-    * `MEDS_ORDER`: 薬剤発注
+    * 'ORDINARY_ORDER': 通常発注
+    * 'URGENCY_ORDER': 緊急発注
+    * 'MEDS_ORDER': 薬剤発注
 
 
 ### 出力
