@@ -150,7 +150,7 @@ ID (code) と名前 (name)。
 以下の条件全てに合致する (つまり AND で結合される) 商品を検索して、返す。
 
 1. order_type の発注形態で取り扱うことができ、
-2. 且つ partment_code が示す部門診療科が発注可能で、
+2. 且つ department_code が示す部門診療科が発注可能で、
 3. 且つ category_code が示す品目に所属し、
 4. 且つ trader_code が示す販売元が取り扱っていて、
 5. 更に search_text のテキストを (データの何れかに) 含んでいる
@@ -167,10 +167,9 @@ ID (code) と名前 (name)。
 ### 入力 - POST
 
     {
-        type:       String,    // 発注種別*1
-        department: String,    // 発注元 (支払い元) となる部門診療科
-        originator: String,    // 作成者 (ユーザのアカウント)
-        trader:     String,    // 発注先となる販売元
+        type:            String,    // 発注種別*1
+        department_code: String,    // 発注元 (支払い元) となる部門診療科
+        trader_code:     String,    // 発注先となる販売元
         finalists: [{
             code:     String,  // 発注する商品の ID
             quantity: Int,     // 発注する商品の数量
@@ -185,7 +184,7 @@ ID (code) と名前 (name)。
 
 ### 出力
     {
-        status: Bool,
+        status:      Bool,
         description: String
     }
 
