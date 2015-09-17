@@ -96,30 +96,30 @@ ID (code) と名前 (name)。
 ##### categories
 
 ログインしているユーザの所属する部署が発注できる (部署に紐付いた)、
-全商品それぞれの品目の ID (code) と名前 (name)。
+全物品それぞれの品目の ID (code) と名前 (name)。
 
 ##### traders
 
 ログインしているユーザが所属する部署が、
-(これから) 購入する (であろう) 商品の発注先となる、
+(これから) 購入する (であろう) 物品の発注先となる、
 全販売元の ID (code) と名前 (name)。
 
 
 # <a name="searchCandidates">searchCandidates
 ### 概要
 
-発注候補となる商品の検索。
-検索条件に合致する一群の商品を、発注候補一覧として返す。
+発注候補となる物品の検索。
+検索条件に合致する一群の物品を、発注候補一覧として返す。
 
 
 ### 入力 - POST
 
     {
         order_type:      String,    // 発注種別 *1
-        department_code: String,    // 商品を発注可能な部門診療科の ID
-        category_code:   String,    // 商品の品目の ID
-        trader_code:     String,    // 商品の販売元の ID
-        search_text:     String     // 商品を自由に検索するためのテキスト
+        department_code: String,    // 物品を発注可能な部門診療科の ID
+        category_code:   String,    // 物品の品目の ID
+        trader_code:     String,    // 物品の販売元の ID
+        search_text:     String     // 物品を自由に検索するためのテキスト
     }
 
 1. 以下の何れかの値を取る
@@ -131,23 +131,23 @@ ID (code) と名前 (name)。
 
     [{
          goods: {
-            code: String,    // 発注候補である商品の ID
-            name: String,    // 発注候補である商品の名前 (表示用)
+            code: String,    // 発注候補である物品の ID
+            name: String,    // 発注候補である物品の名前 (表示用)
          },
 
-         maker: String,      // 発注候補である商品のメーカ (表示用)
-         price: Float,       // 発注候補である商品の単価
+         maker: String,      // 発注候補である物品のメーカ (表示用)
+         price: Float,       // 発注候補である物品の単価
 
          trader: {
-            code: String,    // 発注候補である商品の販売元の ID
-            name: String,    // 発注候補である商品の販売元の名前 (表示用)
+            code: String,    // 発注候補である物品の販売元の ID
+            name: String,    // 発注候補である物品の販売元の名前 (表示用)
          }
     }]
 
 
 ### 動作
 
-以下の条件全てに合致する (つまり AND で結合される) 商品を検索して、返す。
+以下の条件全てに合致する (つまり AND で結合される) 物品を検索して、返す。
 
 1. order_type の発注形態で取り扱うことができ、
 2. 且つ department_code が示す部門診療科が発注可能で、
@@ -171,8 +171,8 @@ ID (code) と名前 (name)。
         department_code: String,    // 発注元 (支払い元) となる部門診療科
         trader_code:     String,    // 発注先となる販売元
         finalists: [{
-            code:     String,  // 発注する商品の ID
-            quantity: Int,     // 発注する商品の数量
+            code:     String,  // 発注する物品の ID
+            quantity: Int,     // 発注する物品の数量
         }]
     }
 
