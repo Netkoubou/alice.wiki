@@ -2,6 +2,7 @@
 * [pickMenuItemsForSearchPane](#pickMenuItemsForSearchPane)
 * [searchCandidates](#searchCandidates)
 * [registerOrder](#registerOrder)
+* [searchOrders](#searchOrders)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -67,17 +68,17 @@
 
     {
         departments: [{
-            code: String,    // 個々の部門診療科に割り当てられた ID
+            code: String,    // 個々の部門診療科に割り当てられたコード
             name: String     // その部門診療科の名称 (表示用)
         }],
 
         categories: [{ 
-            code: String,    // 個々の品目に割り当てられた ID
+            code: String,    // 個々の品目に割り当てられたコード
             name: String     // その品目の名称 (表示用)
         }],
 
         traders: [{
-            code: String,    // 個々の販売元に割り当てられた ID
+            code: String,    // 個々の販売元に割り当てられたコード
             name: String     // その販売元の名称 (表示用)
         }]
     }
@@ -116,9 +117,9 @@ ID (code) と名前 (name)。
 
     {
         order_type:      String,    // 発注種別 *1
-        department_code: String,    // 物品を発注可能な部門診療科の ID
-        category_code:   String,    // 物品の品目の ID
-        trader_code:     String,    // 物品の販売元の ID
+        department_code: String,    // 物品を発注可能な部門診療科のコード
+        category_code:   String,    // 物品の品目のコード
+        trader_code:     String,    // 物品の販売元のコード
         search_text:     String     // 物品を自由に検索するためのテキスト
     }
 
@@ -131,15 +132,15 @@ ID (code) と名前 (name)。
 
     [{
          goods: {
-            code: String,    // 発注候補である物品の ID
-            name: String,    // 発注候補である物品の名前 (表示用)
+            code: String,    // 発注候補である物品のコード
+            name: String,    // 発注候補である物品の品名 (表示用)
          },
 
          maker: String,      // 発注候補である物品のメーカ (表示用)
          price: Float,       // 発注候補である物品の単価
 
          trader: {
-            code: String,    // 発注候補である物品の販売元の ID
+            code: String,    // 発注候補である物品の販売元のコード
             name: String,    // 発注候補である物品の販売元の名前 (表示用)
          }
     }]
@@ -171,7 +172,7 @@ ID (code) と名前 (name)。
         department_code: String,    // 発注元 (支払い元) となる部門診療科
         trader_code:     String,    // 発注先となる販売元
         finalists: [{
-            code:     String,  // 発注する物品の ID
+            code:     String,  // 発注する物品のコード
             quantity: Int,     // 発注する物品の数量
         }]
     }
@@ -196,3 +197,101 @@ DB への登録に成功したら status は 0。
 
 何らかの理由で失敗した場合、status は非 0、
 descirption に失敗した理由 (を説明する文字列) が入る。
+
+
+# <a name="searchOrders">searchOrders
+### 概要
+
+発注の検索。
+検索条件に合致する一群の発注を一覧として返す。
+
+
+### 入力 - POST
+
+    {
+        start_date: String,     // 起案日の検索範囲の開始日 *1
+        end_date:   String,     // 起案日の検索範囲の終了日 *1
+        state: {
+            requesting: Bool,   // 発注が依頼中
+            approving:  Bool,   // 発注が承認待ち
+            denied:     Bool,   // 発注は否認された
+            approved:   Bool,   // 発注は承認済み
+            nullified:  Bool,   // 発注は無効
+            completed:  Bool    // 発注は完了
+        }
+    }
+
+
+1. フォーマットは YYYY/MM/DD
+
+
+### 出力
+    [{
+        code:           String,     // 起案番号
+        type:           String,     // 発注区分 *1
+        drafting_date:  String,     // 起案日
+        last_edit_date: String,     // 最終更新日 *2
+        originator: {
+            code: String,   // 起案者のユーザコード
+            name: String    // 起案者のアカウント
+        },
+        last_editor: {
+            code: String,   // 最後に発注内容を変更したユーザのコード
+            name: String    // 最後に発注内容を変更したユーザのアカウント
+        },
+        department: {
+            code: String,   // 発注元 部門診療科のコード
+            name: String    // 発注先 部門診療科の名前
+        },
+        trader: {
+            code: String,   // 発注先 販売元のコード
+            name: String    // 発注先 販売元の名前
+        },
+        finalists: [{       // 発注物品一覧
+            goods: {
+                code: String,   // 物品のコード
+                name: String,   // 物品の品名
+            },
+            maker:    String,           // 物品のメーカの名前
+            price:    Float,            // 物品の単価
+            quantity: Int,              // 物品の発注数量
+            state:    String,           // 個々の物品の発注の状態 *3
+            last_change_date: String,   // 発注数量を最後に更新した日 *2
+        }],
+        state: String,                  // 発注の状態 *4
+        last_modified_date: String,     // 最後に発注の状態を変更した日
+        last_modifier: {
+            code: String,   // 最後に発注を何かしら変更したユーザのコード
+            name: String,   // 最後に発注を何かしら変更したユーザのアカウント
+        }
+    }]
+
+1. 以下の何れかの値を取る
+    * 'ORDINARY_ORDER': 通常発注
+    * 'URGENCY_ORDER': 緊急発注
+    * 'MEDS_ORDER': 薬剤発注
+2. フォーマットは YYYY/MM/DD
+3. 以下の何れかの値を取る
+    * 'PROCESSING': 処理中
+    * 'ORDERED': 発注済み
+    * 'CANCELED': キャンセル
+    * 'DELIVERED': 納品済み
+4.  以下の何れかの値を取る
+    * 'REQUESTING': 依頼中
+    * 'APPROVING': 承認待ち
+    * 'DENIED': 否認
+    * 'APPROVED': 承認済み
+    * 'NOLLIFIED': 無効
+    * 'COMPLETED': 完了
+
+### 動作
+
+以下の条件全てに合致する (つまり AND で結合される） 発注を検索して、返す。
+
+1. ログインしているユーザが取り扱うことができ、
+2. 且つ起案日が start_date と end_date の間で、
+3. state で真となっている何れかの状態である
+
+
+
+1. 
