@@ -248,13 +248,13 @@ ID (code) と名前 (name)。
             trader_code:         String,    // 発注先 販売元のコード
             trader_name:         String,    // 発注先 販売元の名前
             products: [{                    // 発注物品一覧
-                product_code:     String,   // 物品のコード
-                product_name:     String,   // 物品の品名
-                maker:            String,   // 物品のメーカの名前
-                order_price:      Float,    // 物品の発注時の単価
-                final_price:      Float,    // 物品の最終 (納品時) 単価
-                quantity:         Int,      // 物品の発注数量
-                product_state:    String,   // 個々の物品の発注の状態 *4
+                code:        String,    // 物品のコード
+                name:        String,    // 物品の品名
+                maker:       String,    // 物品のメーカの名前
+                order_price: Float,     // 物品の発注時の単価
+                final_price: Float,     // 物品の最終 (納品時) 単価
+                quantity:    Int,       // 物品の発注数量
+                state:       String,    // 個々の物品の発注の状態 *4
                 last_change_date: String,   // 発注数量を最後に更新した日 *3
             }],
             order_state: String,            // 発注の状態 *5
