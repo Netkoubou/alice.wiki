@@ -119,7 +119,7 @@ ID (code) と名前 (name)。
 ### 入力 - POST
 
     {
-        order_type:      String,    // 発注種別 *1
+        order_type:      String,    // 発注区分 *1
         department_code: String,    // 物品を発注可能な部門診療科のコード
         category_code:   String,    // 物品の品目のコード
         trader_code:     String,    // 物品の販売元のコード
@@ -156,7 +156,7 @@ ID (code) と名前 (name)。
 
 以下の条件全てに合致する (つまり AND で結合される) 物品を検索して、返す。
 
-1. order_type の発注形態で取り扱うことができ、
+1. order_type の発注区分で取り扱うことができ、
 2. 且つ department_code が示す部門診療科が発注可能で、
 3. 且つ category_code が示す品目に所属し、
 4. 且つ trader_code が示す販売元が取り扱っていて、
@@ -174,7 +174,7 @@ ID (code) と名前 (name)。
 ### 入力 - POST
 
     {
-        type:            String,    // 発注種別*1
+        order_type:      String,    // 発注区分*1
         department_code: String,    // 発注元 (支払い元) となる部門診療科
         trader_code:     String,    // 発注先となる販売元
         products: [{
