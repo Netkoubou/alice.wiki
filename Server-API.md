@@ -233,12 +233,13 @@ ID (code) と名前 (name)。
 
 ### 出力
     {
-        status: Int,
+        status: Int,    // *1
         orders: [{
             order_code:          String,    // 起案番号
             order_type:          String,    // 発注区分 *2
+            order_state:         String,    // 発注の状態 *3
             drafting_date:       String,    // 起案日
-            last_edit_date:      String,    // 最終更新日 *3
+            last_edit_date:      String,    // 最終更新日 *4
             originator_code:     String,    // 起案者のユーザコード
             originator_account:  String,    // 起案者のアカウント
             last_editor_code:    String,    // 最後に発注内容を変更したユーザのコード
@@ -254,10 +255,9 @@ ID (code) と名前 (name)。
                 order_price: Float,     // 物品の発注時の単価
                 final_price: Float,     // 物品の最終 (納品時) 単価
                 quantity:    Int,       // 物品の発注数量
-                state:       String,    // 個々の物品の発注の状態 *4
-                last_change_date: String,   // 発注数量を最後に更新した日 *3
+                state:       String,    // 個々の物品の発注の状態 *5
+                last_change_date: String,   // 発注数量を最後に更新した日 *4
             }],
-            order_state: String,            // 発注の状態 *5
             last_modified_date: String,     // 最後に発注の状態を変更した日
             last_modifier_code: String,     // 最後に発注を何かしら変更したユーザのコード
             last_modifier_account: String,  // 最後に発注を何かしら変更したユーザのアカウント
@@ -272,19 +272,19 @@ ID (code) と名前 (name)。
     * 'ORDINARY_ORDER': 通常発注
     * 'URGENCY_ORDER': 緊急発注
     * 'MEDS_ORDER': 薬剤発注
-3. フォーマットは YYYY/MM/DD
-4. 以下の何れかの値を取る
-    * 'PROCESSING': 処理中
-    * 'ORDERED': 発注済み
-    * 'CANCELED': キャンセル
-    * 'DELIVERED': 納品済み
-5.  以下の何れかの値を取る
+3.  以下の何れかの値を取る
     * 'REQUESTING': 依頼中
     * 'APPROVING': 承認待ち
     * 'DENIED': 否認
     * 'APPROVED': 承認済み
     * 'NULLIFIED': 無効
     * 'COMPLETED': 完了
+4. フォーマットは YYYY/MM/DD
+5. 以下の何れかの値を取る
+    * 'PROCESSING': 処理中
+    * 'ORDERED': 発注済み
+    * 'CANCELED': キャンセル
+    * 'DELIVERED': 納品済み
 
 
 ### 動作
