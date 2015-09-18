@@ -136,16 +136,16 @@ ID (code) と名前 (name)。
 
 ### 出力
 
-     {
-         status: Int,               // *1
-         candidates: [{
-             product_code: String,  // 発注候補である物品のコード
-             product_name: String,  // 発注候補である物品の品名 (表示用)
-             maker: String,         // 発注候補である物品のメーカ (表示用)
-             price: Float,          // 発注候補である物品の単価
-             trader_code: String,   // 発注候補である物品の販売元のコード
-             trader_name: String,   // 発注候補である物品の販売元の名前 (表示用)
-         }],
+    {
+        status: Int,               // *1
+        candidates: [{
+            product_code: String,  // 発注候補である物品のコード
+            product_name: String,  // 発注候補である物品の品名 (表示用)
+            maker: String,         // 発注候補である物品のメーカ (表示用)
+            price: Float,          // 発注候補である物品の単価
+            trader_code: String,   // 発注候補である物品の販売元のコード
+            trader_name: String,   // 発注候補である物品の販売元の名前 (表示用)
+        }],
     }
 
 1. 以下の何れかの値を取る
