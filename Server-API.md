@@ -281,7 +281,7 @@ descirption に失敗した理由 (を説明する文字列) が入る。
     * 'APPROVING': 承認待ち
     * 'DENIED': 否認
     * 'APPROVED': 承認済み
-    * 'NOLLIFIED': 無効
+    * 'NULLIFIED': 無効
     * 'COMPLETED': 完了
 
 ### 動作
