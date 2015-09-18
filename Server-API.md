@@ -23,8 +23,6 @@
     {
         status: Int,    // *1
         user: {         // *2
-            code:        String,    // ユーザコード
-            account:     String,    // ユーザアカウント (表示用)
             is_admin:    Bool,      // このユーザは管理者か?
             is_medical:  Bool,      // このユーザは薬剤の発注可能か?
             is_urgency:  Bool,      // このユーザは緊急発注可能か?
