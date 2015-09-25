@@ -2,6 +2,7 @@
 * [pickMenuItemsForSearchPane](#pickMenuItemsForSearchPane)
 * [searchCandidates](#searchCandidates)
 * [registerOrder](#registerOrder)
+* [updateOrder](#updateOrder)
 * [searchOrders](#searchOrders)
 
 # <a name="authenticateUser">authenticateUser
@@ -190,6 +191,7 @@ ID (code) と名前 (name)。
 
 
 ### 出力
+
     {
         status: Int,    // *1
     }
@@ -203,6 +205,51 @@ ID (code) と名前 (name)。
 ### 動作
 
 説明するまでもないので割愛。
+
+
+# <a name="updateOrder">updateOrder
+### 概要
+
+DB に登録されている既存の発注を更新する。
+
+
+### 入力 - POST
+
+    {
+        order_code:      String,    // 発注番号
+        department_code: String,    // 発注元 部門診療科のコード
+        trader_code:     String,    // 発注先 販売元のコード
+        products: [{
+            code:     String,   // 物品のコード
+            quantity: Int       // 物品の発注数量
+        }]
+    }
+
+
+### 出力 - POST
+
+    {
+        status: Int,    // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+order_code で識別される発注の、発注物品一覧 (products) 以外の以下の情報を更新する。
+
+* 発注元 部門診療科: department_code
+* 発注先 販売元: trader_code
+* 最終編集日 (last_edit_date 相当): 当日の日付
+* 最後に発注内容を変更したユーザのコード (last_editor_code 相当): ログインしているユーザのコード
+* 最後に発注の内容を変更した日 (last_modified_date 相当): 当日の日付
+* 最後に発注を何かしら変更したユーザのコード (last_modifier_code 相当): ログインしているユーザのコード
+
+また、DB に登録されている当該発注の発注物品一覧を一旦消去して、products の内容で置き換える。
 
 
 # <a name="searchOrders">searchOrders
@@ -239,7 +286,7 @@ ID (code) と名前 (name)。
             order_type:          String,    // 発注区分 *2
             order_state:         String,    // 発注の状態 *3
             drafting_date:       String,    // 起案日
-            last_edit_date:      String,    // 最終更新日 *4
+            last_edit_date:      String,    // 最終編集日 *4
             originator_code:     String,    // 起案者のユーザコード
             originator_account:  String,    // 起案者のアカウント
             last_editor_code:    String,    // 最後に発注内容を変更したユーザのコード
