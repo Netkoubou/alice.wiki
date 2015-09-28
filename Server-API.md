@@ -285,6 +285,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             order_code:          String,    // 起案番号
             order_type:          String,    // 発注区分 *2
             order_state:         String,    // 発注の状態 *3
+            order_remark:        String,    // 発注の備考 (否認の理由など）
             drafting_date:       String,    // 起案日
             last_edit_date:      String,    // 最終編集日 *4
             originator_code:     String,    // 起案者のユーザコード
