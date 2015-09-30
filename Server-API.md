@@ -193,7 +193,8 @@ ID (code) と名前 (name)。
 ### 出力
 
     {
-        status: Int,    // *1
+        status: Int,          // *1
+        order_code: String    // 起案番号
     }
 
 1. 以下の何れかの値を取る
