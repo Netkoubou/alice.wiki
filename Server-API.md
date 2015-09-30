@@ -320,7 +320,6 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
 3.  以下の何れかの値を取る
     * 'REQUESTING': 依頼中
     * 'APPROVING': 承認待ち
-    * 'DENIED': 否認
     * 'APPROVED': 承認済み
     * 'NULLIFIED': 無効
     * 'COMPLETED': 完了
