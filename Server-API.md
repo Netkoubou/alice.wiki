@@ -242,12 +242,10 @@ DB に登録されている既存の発注を更新する。
 
 order_code で識別される発注の、発注物品一覧 (products) 以外の以下の情報を更新する。
 
-* 発注元 部門診療科: department_code
-* 発注先 販売元: trader_code
-* 最終編集日 (last_edit_date 相当): 当日の日付
-* 最後に発注内容を変更したユーザのコード (last_editor_code 相当): ログインしているユーザのコード
-* 最後に発注の内容を変更した日 (last_modified_date 相当): 当日の日付
-* 最後に発注を何かしら変更したユーザのコード (last_modifier_code 相当): ログインしているユーザのコード
+* 発注元 部門診療科を department_code へ
+* 発注先 販売元を trader_code へ
+* 最後に物品情報を編集した日 (last_edited_date 相当) をこの API が発行された日付へ
+* 最後に物品情報を編集したユーザのコード (last_editor_code 相当) をログインしているユーザのコードへ
 
 また、DB に登録されている当該発注の発注物品一覧を一旦消去して、products の内容で置き換える。
 
@@ -286,7 +284,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             order_type:      String,    // 発注区分 *2
             order_state:     String,    // 発注の状態 *3
             order_remark:    String,    // 発注の備考 (否認の理由など）
-            drafting_date:   String,    // 起案日
+            drafting_date:   String,    // 起案日*4
             drafter_code:    String,    // 起案者のユーザコード
             drafter_account: String,    // 起案者のアカウント
             department_code: String,    // 発注元 部門診療科のコード
@@ -301,11 +299,11 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
                 quantity: Int,      // 物品の発注数量
                 state:    String,   // 個々の物品の発注の状態 *5
                 billing_amount:      Int,      // 請求額
-                last_edited_date:    String,   // 最後に物品情報を編集した日
+                last_edited_date:    String,   // 最後に物品情報を編集した日*4
                 last_editor_code:    String,   // 最後に物品情報を編集したユーザのコード
                 last_editor_account: String,   // 最後に物品情報を編集したユーザのアカウント
             }],
-            last_modified_date: String,       // 最後に発注の状態を変更した日
+            last_modified_date: String,       // 最後に発注の状態を変更した日*4
             last_modifier_code: String,       // 最後に発注の状態を変更したユーザのコード
             last_modifier_account: String,    // 最後に発注の状態を変更したユーザのアカウント
         }],
