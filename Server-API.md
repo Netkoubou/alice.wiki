@@ -294,16 +294,15 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             trader_code:     String,    // 発注先 販売元のコード
             trader_name:     String,    // 発注先 販売元の名前
             products: [{                // 発注する物品の一覧
-                code:        String,    // 物品のコード
-                name:        String,    // 物品の品名
-                maker:       String,    // 物品のメーカの名前
-                order_price: Float,     // 物品の発注時の単価
-                final_price: Float,     // 物品の最終 (納品時) 単価
-                quantity:    Int,       // 物品の発注数量
-                state:       String,    // 個々の物品の発注の状態 *5
-                billing_amount:   Int,          // 請求額
-                last_edited_date: String,       // 最後に物品情報を編集した日
-                last_editor_code: String,       // 最後に物品情報を編集したユーザのコード
+                code:     String,   // 物品のコード
+                name:     String,   // 物品の品名
+                maker:    String,   // 物品のメーカの名前
+                price:    Float,    // 物品の単価
+                quantity: Int,      // 物品の発注数量
+                state:    String,   // 個々の物品の発注の状態 *5
+                billing_amount:      Int,      // 請求額
+                last_edited_date:    String,   // 最後に物品情報を編集した日
+                last_editor_code:    String,   // 最後に物品情報を編集したユーザのコード
                 last_editor_account: String,   // 最後に物品情報を編集したユーザのアカウント
             }],
             last_modified_date: String,       // 最後に発注の状態を変更した日
