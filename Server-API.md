@@ -282,21 +282,18 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
     {
         status: Int,    // *1
         orders: [{
-            order_code:          String,    // 起案番号
-            order_type:          String,    // 発注区分 *2
-            order_state:         String,    // 発注の状態 *3
-            order_remark:        String,    // 発注の備考 (否認の理由など）
-            drafting_date:       String,    // 起案日
-            last_edit_date:      String,    // 最終編集日 *4
-            originator_code:     String,    // 起案者のユーザコード
-            originator_account:  String,    // 起案者のアカウント
-            last_editor_code:    String,    // 最後に発注内容を変更したユーザのコード
-            last_editor_account: String,    // 最後に発注内容を変更したユーザのアカウント
-            department_code:     String,    // 発注元 部門診療科のコード
-            department_name:     String,    // 発注先 部門診療科の名前
-            trader_code:         String,    // 発注先 販売元のコード
-            trader_name:         String,    // 発注先 販売元の名前
-            products: [{                    // 発注物品一覧
+            order_code:      String,    // 起案番号
+            order_type:      String,    // 発注区分 *2
+            order_state:     String,    // 発注の状態 *3
+            order_remark:    String,    // 発注の備考 (否認の理由など）
+            drafting_date:   String,    // 起案日
+            drafter_code:    String,    // 起案者のユーザコード
+            drafter_account: String,    // 起案者のアカウント
+            department_code: String,    // 発注元 部門診療科のコード
+            department_name: String,    // 発注先 部門診療科の名前
+            trader_code:     String,    // 発注先 販売元のコード
+            trader_name:     String,    // 発注先 販売元の名前
+            products: [{                // 発注する物品の一覧
                 code:        String,    // 物品のコード
                 name:        String,    // 物品の品名
                 maker:       String,    // 物品のメーカの名前
@@ -304,11 +301,14 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
                 final_price: Float,     // 物品の最終 (納品時) 単価
                 quantity:    Int,       // 物品の発注数量
                 state:       String,    // 個々の物品の発注の状態 *5
-                last_change_date: String,   // 発注数量を最後に更新した日 *4
+                billing_amount:   Int,          // 請求額
+                last_edited_date: String,       // 最後に物品情報を編集した日
+                last_editor_code: String,       // 最後に物品情報を編集したユーザのコード
+                last_editor_account: String,   // 最後に物品情報を編集したユーザのアカウント
             }],
-            last_modified_date: String,     // 最後に発注の状態を変更した日
-            last_modifier_code: String,     // 最後に発注を何かしら変更したユーザのコード
-            last_modifier_account: String,  // 最後に発注を何かしら変更したユーザのアカウント
+            last_modified_date: String,       // 最後に発注の状態を変更した日
+            last_modifier_code: String,       // 最後に発注の状態を変更したユーザのコード
+            last_modifier_account: String,    // 最後に発注の状態を変更したユーザのアカウント
         }],
     }
 
