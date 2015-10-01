@@ -141,7 +141,9 @@ ID (code) と名前 (name)。
             product_code: String,  // 発注候補である物品のコード
             product_name: String,  // 発注候補である物品の品名 (表示用)
             maker: String,         // 発注候補である物品のメーカ (表示用)
-            price: Float,          // 発注候補である物品の発注単価
+            min_price: Float,      // 発注候補である物品の発注単価の最安値
+            cur_price: Float,      // 発注候補である物品の現在の発注単価
+            max_price: Float,      // 発注候補である物品の発注単価の最高値
             trader_code: String,   // 発注候補である物品の販売元のコード
             trader_name: String,   // 発注候補である物品の販売元の名前 (表示用)
         }],
@@ -295,12 +297,14 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             trader_code:     String,    // 発注先 販売元のコード
             trader_name:     String,    // 発注先 販売元の名前
             products: [{                // 発注する物品の一覧
-                code:     String,   // 物品のコード
-                name:     String,   // 物品の品名
-                maker:    String,   // 物品のメーカの名前
-                price:    Float,    // 物品の単価
-                quantity: Int,      // 物品の発注数量
-                state:    String,   // 個々の物品の発注の状態 *5
+                code:      String,   // 物品のコード
+                name:      String,   // 物品の品名
+                maker:     String,   // 物品のメーカの名前
+                min_price: Float,    // 物品の単価の最安値
+                cur_price: Float,    // 物品の現在の単価
+                max_price: Float,    // 物品の単価の最高値
+                quantity:  Int,      // 物品の発注数量
+                state:     String,   // 個々の物品の発注の状態 *5
                 billing_amount:      Int,      // 請求額
                 last_edited_date:    String,   // 最後に物品情報を編集した日*4
                 last_editor_code:    String,   // 最後に物品情報を編集したユーザのコード
