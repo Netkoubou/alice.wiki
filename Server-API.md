@@ -176,6 +176,7 @@ ID (code) と名前 (name)。
 
     {
         order_type:      String,    // 発注区分*1
+        order_remark:    String,    // 備考・連絡欄
         department_code: String,    // 発注元 (支払い元) となる部門診療科
         trader_code:     String,    // 発注先となる販売元
         products: [{
@@ -218,6 +219,7 @@ DB に登録されている既存の発注を更新する。
 
     {
         order_code:      String,    // 発注番号
+        order_remark:    String,    // 備考・連絡欄
         department_code: String,    // 発注元 部門診療科のコード
         trader_code:     String,    // 発注先 販売元のコード
         products: [{
