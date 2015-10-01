@@ -3,6 +3,7 @@
 * [searchCandidates](#searchCandidates)
 * [registerOrder](#registerOrder)
 * [updateOrder](#updateOrder)
+* [eraseOrder](#eraseOrder)
 * [searchOrders](#searchOrders)
 
 # <a name="authenticateUser">authenticateUser
@@ -24,10 +25,11 @@
     {
         status: Int,    // *1
         user: {         // *2
-            is_admin:    Bool,      // このユーザは管理者か?
-            is_medical:  Bool,      // このユーザは薬剤の発注可能か?
-            is_urgency:  Bool,      // このユーザは緊急発注可能か?
-            is_approval: Bool,      // このユーザは承認可能か?
+            is_privileged: Bool,    // このユーザは全部門を跨ぐ特権があるか?
+            is_admin:      Bool,    // このユーザは管理者か?
+            is_medical:    Bool,    // このユーザは薬剤の発注可能か?
+            is_urgency:    Bool,    // このユーザは緊急発注可能か?
+            is_approval:   Bool,    // このユーザは承認可能か?
         }
     ｝
 
@@ -253,6 +255,35 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
 * 最後に物品情報を編集したユーザのコード (last_editor_code 相当) をログインしているユーザのコードへ
 
 また、DB に登録されている当該発注の発注物品一覧を一旦消去して、products の内容で置き換える。
+
+
+# <a name="eraseOrder">eraseOrder
+### 概要
+
+発注の消去。
+起案番号に合致する発注を消去する (実際に DB から消去する必要はなく、以後検索対象から外れていれば良い)。
+
+
+### 入力 - POST
+
+    {
+        order_code: String,
+    }
+
+
+### 出力
+    {
+        status: Int,    // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+### 動作
+
+自明なので割愛。
 
 
 # <a name="searchOrders">searchOrders
