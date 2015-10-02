@@ -234,7 +234,7 @@ DB に登録されている既存の発注を更新する。
     }
 
 
-### 出力 - POST
+### 出力
 
     {
         status: Int,    // *1
@@ -401,7 +401,7 @@ order_code で指定された発注の状態 (order_state) と備考 (order_rema
 * 'COMPLETED': 完了
 
 
-### 出力 - POST
+### 出力
 
     {
         status: Int,    // *1
