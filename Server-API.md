@@ -5,6 +5,7 @@
 * [updateOrder](#updateOrder)
 * [eraseOrder](#eraseOrder)
 * [searchOrders](#searchOrders)
+* [changeOrderState](#changeOrderState)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -222,7 +223,7 @@ DB に登録されている既存の発注を更新する。
 ### 入力 - POST
 
     {
-        order_code:      String,    // 発注番号
+        order_code:      String,    // 起案番号
         order_remark:    String,    // 備考・連絡欄
         department_code: String,    // 発注元 部門診療科のコード
         trader_code:     String,    // 発注先 販売元のコード
@@ -376,3 +377,42 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
 1. ログインしているユーザが取り扱うことができ、
 2. 且つ起案日が start_date と end_date の間で、
 3. 更に state で真となっている何れかの状態である
+
+
+# <a name="changeOrderState">changeOrderState
+### 概要
+
+order_code で指定された発注の状態 (order_state) と備考 (order_remark) を変更する。
+
+
+### 入力 - POST
+
+    {
+        order_code:   String,   // 起案番号
+        order_state:  String,   // *1
+        order_remark: String,   // 備考
+    }
+
+1. 以下の何れかの値を取る
+* 'REQUESTING': 依頼中
+* 'APPROVING': 承認待ち
+* 'APPROVED': 承認済み
+* 'NULLIFIED': 無効
+* 'COMPLETED': 完了
+
+
+### 出力 - POST
+
+    {
+        status: Int,    // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+自明なので割愛。
