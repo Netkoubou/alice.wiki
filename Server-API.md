@@ -228,10 +228,20 @@ DB に登録されている既存の発注を更新する。
         department_code: String,    // 発注元 部門診療科のコード
         trader_code:     String,    // 発注先 販売元のコード
         products: [{
-            code:     String,   // 物品のコード
-            quantity: Int       // 物品の発注数量
+            code:           String, // 物品のコード
+            price:          Float,  // 物品の現在の単価
+            quantity:       Int,    // 物品の発注数量
+            state:          String, // 物品の発注の状態*1
+            billing_amount: Int     // 請求額
+
         }]
     }
+
+1. 以下の何れかの値を取る
+    * 'PROCESSING': 処理中
+    * 'ORDERED': 発注済み
+    * 'CANCELED': キャンセル
+    * 'DELIVERED': 納品済み
 
 
 ### 出力
