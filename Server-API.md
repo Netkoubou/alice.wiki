@@ -238,7 +238,7 @@ DB に登録されている既存の発注を更新する。
     }
 
 1. 以下の何れかの値を取る
-    * 'PROCESSING': 処理中
+    * 'UNORDERED': 未発注
     * 'ORDERED': 発注済み
     * 'CANCELED': キャンセル
     * 'DELIVERED': 納品済み
@@ -374,7 +374,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
     * 'COMPLETED': 完了
 4. フォーマットは YYYY/MM/DD
 5. 以下の何れかの値を取る
-    * 'PROCESSING': 処理中
+    * 'UNORDERED': 未発注
     * 'ORDERED': 発注済み
     * 'CANCELED': キャンセル
     * 'DELIVERED': 納品済み
