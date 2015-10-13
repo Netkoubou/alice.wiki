@@ -1,4 +1,5 @@
 * [authenticateUser](#authenticateUser)
+* [logout](#logout)
 * [pickMenuItemsForSearchPane](#pickMenuItemsForSearchPane)
 * [searchCandidates](#searchCandidates)
 * [registerOrder](#registerOrder)
@@ -40,6 +41,33 @@
     * 2-244: 予約
     * 255: サーバエラー
 2. 認証失敗時には、値は空で良い
+
+
+### 動作
+
+説明するまでもないので割愛。
+
+
+# <a name="logout">logout
+### 概要
+
+現在ログインしているユーザのセッションを切断する。
+
+
+### 入力 - GET
+
+なし
+
+
+### 出力
+    {
+        status: Int     // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-244: 予約
+    * 255: サーバエラー
 
 
 ### 動作
