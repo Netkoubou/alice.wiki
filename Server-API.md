@@ -252,6 +252,7 @@ DB に登録されている既存の発注を更新する。
 
     {
         order_code:      String,    // 起案番号
+        order_state:     String,    // 発注の状態*1
         order_remark:    String,    // 備考・連絡欄
         department_code: String,    // 発注元 部門診療科のコード
         trader_code:     String,    // 発注先 販売元のコード
@@ -259,13 +260,19 @@ DB に登録されている既存の発注を更新する。
             code:           String, // 物品のコード
             price:          Float,  // 物品の現在の単価
             quantity:       Int,    // 物品の発注数量
-            state:          String, // 物品の発注の状態*1
+            state:          String, // 物品の発注の状態*2
             billing_amount: Int     // 請求額
 
         }]
     }
 
 1. 以下の何れかの値を取る
+    * 'REQUESTING': 依頼中
+    * 'APPROVING': 承認待ち
+    * 'APPROVED': 承認済み
+    * 'NULLIFIED': 無効
+    * 'COMPLETED': 完了
+2. 以下の何れかの値を取る
     * 'UNORDERED': 未発注
     * 'ORDERED': 発注済み
     * 'CANCELED': キャンセル
