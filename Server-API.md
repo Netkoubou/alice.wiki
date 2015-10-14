@@ -262,7 +262,6 @@ DB に登録されている既存の発注を更新する。
             quantity:       Int,    // 物品の発注数量
             state:          String, // 物品の発注の状態*2
             billing_amount: Int     // 請求額
-
         }]
     }
 
