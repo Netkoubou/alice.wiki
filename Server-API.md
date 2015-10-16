@@ -29,7 +29,8 @@
         user: {         // *2
             is_privileged: Bool,    // このユーザは全部門を跨ぐ特権があるか?
             is_admin:      Bool,    // このユーザは管理者か?
-            is_medical:    Bool,    // このユーザは薬剤の発注可能か?
+            is_ordinary:   Bool,    // このユーザは通常発注可能か
+            is_medical:    Bool,    // このユーザは薬剤発注可能か?
             is_urgency:    Bool,    // このユーザは緊急発注可能か?
             is_approval:   Bool,    // このユーザは承認可能か?
         }
