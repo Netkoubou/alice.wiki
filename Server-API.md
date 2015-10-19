@@ -27,7 +27,7 @@
     {
         status: Int,    // *1
         user: {         // *2
-            privileged: Bool    // 全部門を跨げる権限
+            is_privileged: Bool,    // 全部門を跨げる権限
             departments: [{
                 code: String,   // このユーザが所属する部門診療科のコード
                 name: String,   // このユーザが所属する部門診療科の名前
