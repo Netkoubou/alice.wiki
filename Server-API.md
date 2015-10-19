@@ -27,11 +27,7 @@
     {
         status: Int,    // *1
         user: {         // *2
-            privileged: {   // 全部門を跨げる特権の種別
-                admin:     Bool,    // 管理者権限
-                urgency:   Bool,    // 緊急発注権限
-                arpproval: Bool     // 承認権限
-            },
+            privileged: Bool    // 全部門を跨げる権限
             departments: [{
                 code: String,   // このユーザが所属する部門診療科のコード
                 name: String,   // このユーザが所属する部門診療科の名前
