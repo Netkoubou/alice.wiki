@@ -27,22 +27,22 @@
     {
         status: Int,    // *1
         user: {         // *2
-            is_privileged: {
-                process_order:   Bool,
-                admin:           Bool,
-                draft_ordinary:  Bool,
-                draft_urgency:   Bool,
-                approval_order:  Bool
-            },    // 全部門を跨げる権限
+            privileged: {   // 以下を全部門診療科に跨がって処理する特権
+                admin:          Bool,   // 予算、ユーザなどの管理
+                draft_ordinary: Bool,   // 通常発注の起案
+                draft_urgency:  Bool,   // 緊急発注の起案
+                process_order:  Bool,   // 承認済み発注の処理 (納品処理など)
+                approve_order:  Bool    // 発注の承認処理
+            },
             departments: [{
                 code: String,   // このユーザが所属する部門診療科のコード
                 name: String,   // このユーザが所属する部門診療科の名前
-                authorities: {
-                    is_admin:    Bool,    // このユーザは管理者か?
-                    is_urgency:  Bool,    // このユーザは緊急発注可能か?
-                    is_ordinary: Bool,    // このユーザは通常発注を起案できるか?
-                    is_approval: Bool,    // このユーザは承認可能か?
-                }
+
+                admin:          Bool,   // 当該部門診療科での予算、ユーザなどの管理権限
+                draft_ordinary: Bool,   // 当該部門診療科での通常発注起案権限
+                draft_urgency:  Bool,   // 当該部門診療科での緊急発注起案権限
+                process_order:  Bool,   // 当該部門診療科での承認済み発注の処理権限 (納品処理など)
+                approve_order:  Bool,   // 当該部門診療科での発注の承認権限
             }]
         }
     }
