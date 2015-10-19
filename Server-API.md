@@ -35,10 +35,8 @@
                 approve_order:    Bool    // 発注の承認権限
             },
             departments: [{
-                code: String,   // このユーザが所属する部門診療科のコード
-                name: String,   // このユーザが所属する部門診療科の名前
-
-                admininistrate:   Bool,   // 当該部門診療科での予算、ユーザなどの管理権限
+                code: String,             // このユーザが所属する部門診療科のコード
+                administrate:     Bool,   // 当該部門診療科での予算、ユーザなどの管理権限
                 draft_ordinarily: Bool,   // 当該部門診療科での通常発注起案権限
                 draft_urgently:   Bool,   // 当該部門診療科での緊急発注起案権限
                 process_order:    Bool,   // 当該部門診療科での承認済み発注の処理権限 (納品処理など)
