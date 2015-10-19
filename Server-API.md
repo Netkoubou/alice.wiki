@@ -28,13 +28,17 @@
         status: Int,    // *1
         user: {         // *2
             is_privileged: Bool,    // このユーザは全部門を跨ぐ特権があるか?
-            is_admin:      Bool,    // このユーザは管理者か?
-            is_ordinary:   Bool,    // このユーザは通常発注可能か
-            is_medical:    Bool,    // このユーザは薬剤発注可能か?
-            is_urgency:    Bool,    // このユーザは緊急発注可能か?
-            is_approval:   Bool,    // このユーザは承認可能か?
+            departments: [{
+                code: String,   // このユーザが所属する部門診療科のコード
+                name: String,   // このユーザが所属する部門診療科の名前
+                authorities: {
+                    is_admin:    Bool,    // このユーザは管理者か?
+                    is_urgency:  Bool,    // このユーザは緊急発注可能か?
+                    is_approval: Bool,    // このユーザは承認可能か?
+                }
+            }]
         }
-    ｝
+    }
 
 1. 以下の何れかの値を取る
     * 0: 認証成功
