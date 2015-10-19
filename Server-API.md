@@ -28,18 +28,19 @@
         status: Int,    // *1
         user: {         // *2
             is_privileged: {
-              ordinary_order: Bool,
-              admin:          Bool,
-              urgency_order:  Bool,
-              approval:       Bool
+                process_order:   Bool,
+                admin:           Bool,
+                draft_ordinary:  Bool,
+                draft_urgency:   Bool,
+                approval_order:  Bool
             },    // 全部門を跨げる権限
             departments: [{
                 code: String,   // このユーザが所属する部門診療科のコード
                 name: String,   // このユーザが所属する部門診療科の名前
                 authorities: {
-                    is_ordinary: Bool,
                     is_admin:    Bool,    // このユーザは管理者か?
                     is_urgency:  Bool,    // このユーザは緊急発注可能か?
+                    is_ordinary: Bool,    // このユーザは通常発注を起案できるか?
                     is_approval: Bool,    // このユーザは承認可能か?
                 }
             }]
