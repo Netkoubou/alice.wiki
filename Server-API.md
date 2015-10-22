@@ -40,7 +40,7 @@
                 draft_ordinarily: Bool,   // 当該部門診療科での通常発注起案権限
                 draft_urgently:   Bool,   // 当該部門診療科での緊急発注起案権限
                 process_order:    Bool,   // 当該部門診療科での承認済み発注の処理権限 (納品処理など)
-                approve:          Bool,   // 当該部門診療科での全発注 / 経費精算の承認権限
+                approve:          Bool    // 当該部門診療科での全発注 / 経費精算の承認権限
             }]
         }
     }
