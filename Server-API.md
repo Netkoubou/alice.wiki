@@ -32,7 +32,7 @@
                 draft_ordinarily: Bool,   // 通常発注の起案権限
                 draft_urgently:   Bool,   // 緊急発注の起案権限
                 process_order:    Bool,   // 承認済み発注の処理 (納品処理など) 権限
-                approve_order:    Bool    // 発注の承認権限
+                approve:          Bool    // 全発注 / 経費精算の承認権限
             },
             departments: [{
                 code: String,             // このユーザが所属する部門診療科のコード
@@ -40,7 +40,7 @@
                 draft_ordinarily: Bool,   // 当該部門診療科での通常発注起案権限
                 draft_urgently:   Bool,   // 当該部門診療科での緊急発注起案権限
                 process_order:    Bool,   // 当該部門診療科での承認済み発注の処理権限 (納品処理など)
-                approve_order:    Bool,   // 当該部門診療科での発注の承認権限
+                approve:          Bool,   // 当該部門診療科での全発注 / 経費精算の承認権限
             }]
         }
     }
