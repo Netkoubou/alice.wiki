@@ -171,7 +171,6 @@ ID (code) と名前 (name)。
 1. 以下の何れかの値を取る
     * 'ORDINARY_ORDER': 通常発注
     * 'URGENCY_ORDER': 緊急発注
-    * 'MEDS_ORDER': 薬剤発注
 
 
 ### 出力
@@ -231,7 +230,6 @@ ID (code) と名前 (name)。
 1. 以下の何れかの値を取る
     * 'ORDINARY_ORDER': 通常発注
     * 'URGENCY_ORDER': 緊急発注
-    * 'MEDS_ORDER': 薬剤発注
 
 
 ### 出力
@@ -409,7 +407,6 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
 2. 以下の何れかの値を取る
     * 'ORDINARY_ORDER': 通常発注
     * 'URGENCY_ORDER': 緊急発注
-    * 'MEDS_ORDER': 薬剤発注
 3.  以下の何れかの値を取る
     * 'REQUESTING': 依頼中
     * 'APPROVING': 承認待ち
