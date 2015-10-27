@@ -264,7 +264,6 @@ DB に登録されている既存の発注を更新する。
         order_code:      String,    // 起案番号
         order_state:     String,    // 発注の状態*1
         order_remark:    String,    // 備考・連絡欄
-        department_code: String,    // 発注元 部門診療科のコード
         trader_code:     String,    // 発注先 販売元のコード
         products: [{
             code:           String, // 物品のコード
