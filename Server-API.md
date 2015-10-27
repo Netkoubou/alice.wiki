@@ -235,7 +235,8 @@ ID (code) と名前 (name)。
 ### 出力
 
     {
-        status: Int,          // *1
+        status:     Int,      // *1
+        order_id:   Int,      // 発注番号 (発注にユニークな番号、DB 内部で利用)
         order_code: String    // 起案番号
     }
 
@@ -259,6 +260,7 @@ DB に登録されている既存の発注を更新する。
 ### 入力 - POST
 
     {
+        order_id:        Int,       // 発注番号
         order_code:      String,    // 起案番号
         order_state:     String,    // 発注の状態*1
         order_remark:    String,    // 備考・連絡欄
@@ -320,6 +322,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
 ### 入力 - POST
 
     {
+        order_id:   Int,       // 発注番号
         order_code: String,    // 起案番号
     }
 
@@ -369,6 +372,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
     {
         status: Int,    // *1
         orders: [{
+            order_id:        Int,       // 発注番号
             order_code:      String,    // 起案番号
             order_type:      String,    // 発注区分 *2
             order_state:     String,    // 発注の状態 *3
@@ -390,9 +394,6 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
                 quantity:  Int,      // 物品の発注数量
                 state:     String,   // 個々の物品の発注の状態 *5
                 billing_amount:      Int,      // 請求額
-                last_edited_date:    String,   // 最後に物品情報を編集した日*4
-                last_editor_code:    String,   // 最後に物品情報を編集したユーザのコード
-                last_editor_account: String,   // 最後に物品情報を編集したユーザのアカウント
             }],
             last_modified_date: String,       // 最後に発注の状態を変更した日*4
             last_modifier_code: String,       // 最後に発注の状態を変更したユーザのコード
@@ -439,6 +440,7 @@ order_code で指定された発注の状態 (order_state) と備考 (order_rema
 ### 入力 - POST
 
     {
+        order_id:     Int,      // 発注番号
         order_code:   String,   // 起案番号
         order_state:  String,   // *1
         order_remark: String,   // 備考
