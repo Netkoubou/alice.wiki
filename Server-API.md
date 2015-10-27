@@ -35,7 +35,7 @@
                 approve:          Bool    // 全発注 / 経費精算の承認権限
             },
             departments: [{
-                code: String,             // このユーザが所属する部門診療科のコード
+                code:             String, // このユーザが所属する部門診療科のコード
                 administrate:     Bool,   // 当該部門診療科での予算、ユーザなどの管理権限
                 draft_ordinarily: Bool,   // 当該部門診療科での通常発注起案権限
                 draft_urgently:   Bool,   // 当該部門診療科での緊急発注起案権限
