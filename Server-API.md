@@ -7,6 +7,7 @@
 * [eraseOrder](#eraseOrder)
 * [searchOrders](#searchOrders)
 * [changeOrderState](#changeOrderState)
+* [changePassword](#changePassword)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -468,3 +469,35 @@ order_code で指定された発注の状態 (order_state) と備考 (order_rema
 ### 動作
 
 自明なので割愛。
+
+
+# <a name="changePassword">changePassword
+### 概要
+
+現在のユーザのパスワードを変更する。
+
+
+### 入力 - POST
+
+    {
+        old: String,
+        new: String
+    }
+
+
+### 出力
+
+    {
+        status: Int,    // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1: old が登録されているパスワードと一致しない
+    * 2-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+old が登録されているパスワードと一致する場合、それを new で置き替える。
