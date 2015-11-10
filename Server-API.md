@@ -8,6 +8,8 @@
 * [searchOrders](#searchOrders)
 * [changeOrderState](#changeOrderState)
 * [changePassword](#changePassword)
+* [registerFooterMessage](#registerFooterMessage)
+* [getFooterMessage](#getFooterMessage)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -501,3 +503,62 @@ order_code で指定された発注の状態 (order_state) と備考 (order_rema
 ### 動作
 
 old が登録されているパスワードと一致する場合、それを new で置き替える。
+
+
+# <a name="registerFooterMessage">registerFooterMessage
+### 概要
+
+フッタに表示するメッセージを登録する。
+
+
+### 入力 - POST
+
+    {
+        message: String
+    }
+
+
+### 出力
+
+    {
+        status: Int,    // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+説明するまでもないので割愛。
+
+
+# <a name="getFooterMessage">getFooterMessage
+### 概要
+
+registerFooterMessage() で登録されたフッタに表示するメッセージを返す。
+
+
+### 入力 - GET
+
+なし  
+
+
+### 出力
+
+    {
+        status:  Int,   // *1
+        message: String
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+説明するまでもないので割愛。
