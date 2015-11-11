@@ -30,6 +30,7 @@
 ### 出力
     {
         status: Int,    // *1
+        name: String,   // ユーザの名前 (アカウントではなく本名)
         user: {         // *2
             privileged: {   // 以下を全部門診療科に跨がって処理する特権
                 administrate:     Bool,   // 予算、ユーザなどの管理権限
