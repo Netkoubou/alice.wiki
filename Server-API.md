@@ -253,7 +253,8 @@ ID (code) と名前 (name)。
 
 ### 動作
 
-説明するまでもないので割愛。
+登録時に、発注の初期バージョン番号を付与すること。
+それ以外は自明なので、特に説明は不要かと。
 
 
 # <a name="updateOrder">updateOrder
@@ -269,6 +270,7 @@ DB に登録されている既存の発注を更新する。
         order_code:      String,    // 起案番号
         order_state:     String,    // 発注の状態*1
         order_remark:    String,    // 備考・連絡欄
+        order_version:   Int,       // 発注のバージョン番号
         trader_code:     String,    // 発注先 販売元のコード
         products: [{
             code:           String, // 物品のコード
@@ -300,6 +302,7 @@ DB に登録されている既存の発注を更新する。
 
 1. 以下の何れかの値を取る
     * 0: 成功
+    * 1: バージョン番号不一致
     * 1-254: 予約
     * 255: サーバエラー
 
@@ -307,7 +310,9 @@ DB に登録されている既存の発注を更新する。
 ### 動作
 
 order_code で識別される発注の、発注物品一覧 (products) 以外の以下の情報を更新する。
+但し、order_version が一致しない場合は、情報を更新せずに status: 1 を返す。
 
+* 発注のバージョン番号を order_version + 1 に
 * 発注元 部門診療科を department_code へ
 * 発注先 販売元を trader_code へ
 * 最後に物品情報を編集した日 (last_edited_date 相当) をこの API が発行された日付へ
@@ -326,8 +331,9 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
 ### 入力 - POST
 
     {
-        order_id:   Int,       // 発注番号
-        order_code: String,    // 起案番号
+        order_id:      Int,       // 発注番号
+        order_code:    String,    // 起案番号
+        order_version: Int,       // 発注のバージョン番号
     }
 
 
@@ -338,12 +344,18 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
 
 1. 以下の何れかの値を取る
     * 0: 成功
+    * 1: バージョン番号不一致
     * 1-254: 予約
     * 255: サーバエラー
 
 ### 動作
 
-自明なので割愛。
+実際に DB から消去するのではない場合、
+発注のバージョン番号と order_version が一致している必要がある。
+一致しない場合、データを一切変更せず、status: 1 を返す。
+
+また、検索対象から外す時に発注のバージョン番号を order_version + 1 する。
+それ以外の説明は、自明なので割愛。
 
 
 # <a name="searchOrders">searchOrders
@@ -381,6 +393,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             order_type:      String,    // 発注区分 *2
             order_state:     String,    // 発注の状態 *3
             order_remark:    String,    // 発注の備考 (否認の理由など）
+            order_version:   Int,       // 発注のバージョン番号
             drafting_date:   String,    // 起案日*4
             drafter_code:    String,    // 起案者のユーザコード
             drafter_account: String,    // 起案者のアカウント
@@ -444,10 +457,11 @@ order_code で指定された発注の状態 (order_state) と備考 (order_rema
 ### 入力 - POST
 
     {
-        order_id:     Int,      // 発注番号
-        order_code:   String,   // 起案番号
-        order_state:  String,   // *1
-        order_remark: String,   // 備考
+        order_id:      Int,      // 発注番号
+        order_code:    String,   // 起案番号
+        order_state:   String,   // *1
+        order_remark:  String,   // 備考
+        order_version: Int,      // 発注のバージョン番号
     }
 
 1. 以下の何れかの値を取る
@@ -466,13 +480,16 @@ order_code で指定された発注の状態 (order_state) と備考 (order_rema
 
 1. 以下の何れかの値を取る
     * 0: 成功
+    * 1: バージョン番号不一致
     * 1-254: 予約
     * 255: サーバエラー
 
 
 ### 動作
 
-自明なので割愛。
+発注のバージョン番号と order_version が一致する場合のみ更新する。
+更新時、発注のバージョン番号を order_version + 1 する。
+それ以外の説明は、自明なので割愛。
 
 
 # <a name="changePassword">changePassword
