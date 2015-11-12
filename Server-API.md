@@ -30,7 +30,7 @@
 ### 出力
     {
         status: Int,    // *1
-        name: String,   // ユーザの名前 (アカウントではなく本名)
+        name:   String, // ユーザの名前 (アカウントではなく本名) *2
         user: {         // *2
             privileged: {   // 以下を全部門診療科に跨がって処理する特権
                 administrate:     Bool,   // 予算、ユーザなどの管理権限
@@ -55,7 +55,7 @@
     * 1: 認証失敗 (アカウントとパスワードが不一致)
     * 2-244: 予約
     * 255: サーバエラー
-2. 認証失敗時には、値は空で良い
+2. 認証失敗時には不要
 
 
 ### 動作
@@ -112,17 +112,17 @@
 
     {
         status: Int,        // *1
-        departments: [{
+        departments: [{     // *2
             code: String,   // 個々の部門診療科に割り当てられたコード
             name: String    // その部門診療科の名称 (表示用)
         }],
 
-        categories: [{ 
+        categories: [{      // *2
             code: String,   // 個々の品目に割り当てられたコード
             name: String    // その品目の名称 (表示用)
         }],
 
-        traders: [{
+        traders: [{         // *2
             code: String,   // 個々の販売元に割り当てられたコード
             name: String    // その販売元の名称 (表示用)
         }]
@@ -132,6 +132,8 @@
     * 0: 成功
     * 1-254: 予約
     * 255: サーバエラー
+
+2. 成功しなかった場合には不要
 
 
 ### 動作
@@ -181,23 +183,25 @@ ID (code) と名前 (name)。
 ### 出力
 
     {
-        status: Int,               // *1
-        candidates: [{
-            product_code: String,  // 発注候補である物品のコード
-            product_name: String,  // 発注候補である物品の品名 (表示用)
-            maker: String,         // 発注候補である物品のメーカ (表示用)
-            min_price: Float,      // 発注候補である物品の発注単価の最安値
-            cur_price: Float,      // 発注候補である物品の現在の発注単価
-            max_price: Float,      // 発注候補である物品の発注単価の最高値
-            trader_code: String,   // 発注候補である物品の販売元のコード
-            trader_name: String,   // 発注候補である物品の販売元の名前 (表示用)
-        }],
+        status: Int,                // *1
+        candidates: [{              // *2
+            product_code: String,   // 発注候補である物品のコード
+            product_name: String,   // 発注候補である物品の品名 (表示用)
+            maker: String,          // 発注候補である物品のメーカ (表示用)
+            min_price: Float,       // 発注候補である物品の発注単価の最安値
+            cur_price: Float,       // 発注候補である物品の現在の発注単価
+            max_price: Float,       // 発注候補である物品の発注単価の最高値
+            trader_code: String,    // 発注候補である物品の販売元のコード
+            trader_name: String     // 発注候補である物品の販売元の名前 (表示用)
+        }]
     }
 
 1. 以下の何れかの値を取る
     * 0: 成功
     * 1-254: 予約
     * 255: サーバエラー
+
+2. 成功しなかった場合には不要
 
 
 ### 動作
@@ -240,9 +244,10 @@ ID (code) と名前 (name)。
 ### 出力
 
     {
-        status:     Int,      // *1
-        order_id:   Int,      // 発注番号 (発注にユニークな番号、DB 内部で利用)
-        order_code: String    // 起案番号
+        status:        Int,     // *1
+        order_id:      Int,     // 発注番号 (発注にユニークな番号、DB 内部で利用) *2
+        order_code:    String,  // 起案番号 *2
+        order_version: Int      // (付与された) 発注のバージョン番号 *2
     }
 
 1. 以下の何れかの値を取る
@@ -250,10 +255,12 @@ ID (code) と名前 (name)。
     * 1-254: 予約
     * 255: サーバエラー
 
+2. 成功しなかった場合には不要
+
 
 ### 動作
 
-登録時に、発注の初期バージョン番号を付与すること。
+登録時に、発注の初期バージョン番号を付与して、出力の一部として返すこと。
 それ以外は自明なので、特に説明は不要かと。
 
 
@@ -297,7 +304,8 @@ DB に登録されている既存の発注を更新する。
 ### 出力
 
     {
-        status: Int,    // *1
+        status:        Int, // *1
+        order_version: Int  // 更新された発注のバージョン番号 *2
     }
 
 1. 以下の何れかの値を取る
@@ -305,6 +313,8 @@ DB に登録されている既存の発注を更新する。
     * 1: バージョン番号不一致
     * 1-254: 予約
     * 255: サーバエラー
+
+2. 成功しなかった場合には不要
 
 
 ### 動作
@@ -333,7 +343,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
     {
         order_id:      Int,       // 発注番号
         order_code:    String,    // 起案番号
-        order_version: Int,       // 発注のバージョン番号
+        order_version: Int        // 発注のバージョン番号
     }
 
 
@@ -387,14 +397,14 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
 ### 出力
     {
         status: Int,    // *1
-        orders: [{
+        orders: [{      // *2
             order_id:        Int,       // 発注番号
             order_code:      String,    // 起案番号
-            order_type:      String,    // 発注区分 *2
-            order_state:     String,    // 発注の状態 *3
+            order_type:      String,    // 発注区分 *3
+            order_state:     String,    // 発注の状態 *4
             order_remark:    String,    // 発注の備考 (否認の理由など）
             order_version:   Int,       // 発注のバージョン番号
-            drafting_date:   String,    // 起案日*4
+            drafting_date:   String,    // 起案日*5
             drafter_code:    String,    // 起案者のユーザコード
             drafter_account: String,    // 起案者のアカウント
             department_code: String,    // 発注元 部門診療科のコード
@@ -402,19 +412,19 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             trader_code:     String,    // 発注先 販売元のコード
             trader_name:     String,    // 発注先 販売元の名前
             products: [{                // 発注する物品の一覧
-                code:      String,   // 物品のコード
-                name:      String,   // 物品の品名
-                maker:     String,   // 物品のメーカの名前
-                min_price: Float,    // 物品の単価の最安値
-                cur_price: Float,    // 物品の現在の単価
-                max_price: Float,    // 物品の単価の最高値
-                quantity:  Int,      // 物品の発注数量
-                state:     String,   // 個々の物品の発注の状態 *5
-                billing_amount:      Int,      // 請求額
+                code:      String,  // 物品のコード
+                name:      String,  // 物品の品名
+                maker:     String,  // 物品のメーカの名前
+                min_price: Float,   // 物品の単価の最安値
+                cur_price: Float,   // 物品の現在の単価
+                max_price: Float,   // 物品の単価の最高値
+                quantity:  Int,     // 物品の発注数量
+                state:     String,  // 個々の物品の発注の状態 *6
+                billing_amount: Int // 請求額
             }],
-            last_modified_date: String,       // 最後に発注の状態を変更した日*4
-            last_modifier_code: String,       // 最後に発注の状態を変更したユーザのコード
-            last_modifier_account: String,    // 最後に発注の状態を変更したユーザのアカウント
+            last_modified_date: String,     // 最後に発注の状態を変更した日*5
+            last_modifier_code: String,     // 最後に発注の状態を変更したユーザのコード
+            last_modifier_account: String   // 最後に発注の状態を変更したユーザのアカウント
         }],
     }
 
@@ -422,17 +432,18 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
     * 0: 成功
     * 1-254: 予約
     * 255: サーバエラー
-2. 以下の何れかの値を取る
+2. 成功しなかった場合には不要
+3. 以下の何れかの値を取る
     * 'ORDINARY_ORDER': 通常発注
     * 'URGENCY_ORDER': 緊急発注
-3.  以下の何れかの値を取る
+4.  以下の何れかの値を取る
     * 'REQUESTING': 依頼中
     * 'APPROVING': 承認待ち
     * 'APPROVED': 承認済み
     * 'NULLIFIED': 無効
     * 'COMPLETED': 完了
-4. フォーマットは YYYY/MM/DD
-5. 以下の何れかの値を取る
+5. フォーマットは YYYY/MM/DD
+6. 以下の何れかの値を取る
     * 'UNORDERED': 未発注
     * 'ORDERED': 発注済み
     * 'CANCELED': キャンセル
@@ -461,7 +472,7 @@ order_code で指定された発注の状態 (order_state) と備考 (order_rema
         order_code:    String,   // 起案番号
         order_state:   String,   // *1
         order_remark:  String,   // 備考
-        order_version: Int,      // 発注のバージョン番号
+        order_version: Int       // 発注のバージョン番号
     }
 
 1. 以下の何れかの値を取る
@@ -475,7 +486,8 @@ order_code で指定された発注の状態 (order_state) と備考 (order_rema
 ### 出力
 
     {
-        status: Int,    // *1
+        status:        Int, // *1
+        order_version: Int  // 更新後の発注のバージョン番号
     }
 
 1. 以下の何れかの値を取る
