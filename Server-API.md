@@ -10,7 +10,7 @@
 * [changePassword](#changePassword)
 * [registerFooterMessage](#registerFooterMessage)
 * [getFooterMessage](#getFooterMessage)
-* [pickMenuItemsToApplyCost](#pickMenuItemsToApplyCost)
+* [lookupAccountTitles](#lookupAccountTitles)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -593,15 +593,11 @@ registerFooterMessage() で登録されたフッタに表示するメッセー�
 説明するまでもないので割愛。
 
 
-# <a name="pickMenuItemsToApplyCost">pickMenuItemsToApplyCost
+# <a name="lookupAccountTitles">lookupAccountTitles
 ### 概要
 
-経費精算申請起案ページの以下の 2 つのプルダウンメニュー作成用。
-
-1. 部門診療科
-2. 勘定科目
-
-それぞれのメニュー項目を返す。
+経費精算申請起案ページの勘定科目のプルダウンメニュー作成用。
+全勘定科目のコードと名前を返す。
 
 ### 入力 - GET
 
@@ -612,11 +608,6 @@ registerFooterMessage() で登録されたフッタに表示するメッセー�
 
     {
         status:  Int,   // *1
-        departments: [{
-            code: String,   // 個々の部門診療科に割り当てられたコード
-            name: String    // その部門診療科の名称 (表示用)
-        }],
-
         account_titles: [{
             code: String,   // 個々の勘定科目に割り当てられたコード
             name: String    // その勘定科目の名前 (表示用)
@@ -631,15 +622,4 @@ registerFooterMessage() で登録されたフッタに表示するメッセー�
 
 ### 動作
 
-以下のようにして、出力する値それぞれを決定する。
-
-##### departments
-
-ログインしているユーザの所属する部門診療科 (ユーザの所属が SPD 以外)、
-若しくは発注を代理できる部門診療科 (ユーザの所属が SPD の場合) の、
-ID (code) と名前 (name)。
-
-
-##### account_titles
-
-全勘定科目の ID (code) と名前 (name)。
+説明するまでもないので割愛。
