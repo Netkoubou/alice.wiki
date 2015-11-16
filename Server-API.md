@@ -10,7 +10,7 @@
 * [changePassword](#changePassword)
 * [registerFooterMessage](#registerFooterMessage)
 * [getFooterMessage](#getFooterMessage)
-* [lookupAccountTitles](#lookupAccountTitles)
+* [pickMenuItemsToApplyCost](#pickMenuItemsToApplyCost)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -593,11 +593,15 @@ registerFooterMessage() で登録されたフッタに表示するメッセー�
 説明するまでもないので割愛。
 
 
-# <a name="lookupAccountTitles">lookupAccountTitles
+# <a name="pickMenuItemsToApplyCost">pickMenuItemsToApplyCost
 ### 概要
 
-経費精算申請起案ページの勘定科目のプルダウンメニュー作成用。
-全勘定科目のコードと名前を返す。
+経費精算申請起案ページのプルダウンメニュー作成用。
+以下のプルダウンメニュー用の項目を返す。
+
+* 部門診療科
+* 勘定科目
+
 
 ### 入力 - GET
 
@@ -608,6 +612,10 @@ registerFooterMessage() で登録されたフッタに表示するメッセー�
 
     {
         status:  Int,   // *1
+        departments: [{
+            code: String,   // 個々の部門診療科に割り当てられたコード
+            name: String    // その部門診療科の名称 (表示用)
+        }],
         account_titles: [{
             code: String,   // 個々の勘定科目に割り当てられたコード
             name: String    // その勘定科目の名前 (表示用)
@@ -622,4 +630,8 @@ registerFooterMessage() で登録されたフッタに表示するメッセー�
 
 ### 動作
 
-説明するまでもないので割愛。
+ログインしているユーザの所属する部門診療科の ID (code) と名前を departments として返す。
+pickMenuItemsForSearchPane と異なり、ログインしているユーザが SPD 所属であっても返るのは自分の所属する部門診療科しか返らない。
+これは、発注の申請と異なり、経費精算の代理申請は (システム上) 許していないからである。
+
+また、全ての勘定科目の ID と名前を account_titles として返す。
