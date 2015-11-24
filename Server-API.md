@@ -12,6 +12,7 @@
 * [getFooterMessage](#getFooterMessage)
 * [pickMenuItemsToApplyCost](#pickMenuItemsToApplyCost)
 * [bookCost](#bookCost)
+* [lookupCosts](#lookupCosts)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -673,6 +674,69 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
     * 0: 成功
     * 1-254: 予約
     * 255: サーバエラー
+
+
+### 動作
+
+説明するまでもないので割愛。
+
+
+# <a name="lookupCosts">lookupCosts
+### 概要
+
+経費の精算申請を検索する。
+
+
+### 入力 - POST
+
+    {
+        start_date: String,     // 起案日の検索範囲の開始日 *1
+        end_date:   String,     // 起案日の検索範囲の終了日 *1
+        state: {
+            is_approving: Bool, // 経費の精算申請が承認待ち
+            is_approved:  Bool, // 経費の精算申請が承認済み
+            is_rejected:  Bool  // 経費の精算申請が却下済み
+        }
+    }
+
+1. フォーマットは YYYY/MM/DD
+
+
+### 出力
+
+    {
+        status:  Int,   // *1
+        costs: [{
+            cost_code:          String, // 経費の精算申請番号
+            cost_remark:        String, // 備考・連絡欄
+            cost_state:         String, // 経費の精算申請の状態 *2
+            department_code:    String, // 経費精算の申請元である部門診療科のコード
+            department_name:    String, // 経費精算の申請元である部門診療科の名前
+            drafting_date:      String, // 起案日 *3
+            drafter_code:       String, // 起案者のユーザコード
+            drafter_account:    String, // 起案者のアカウント
+            drafter_name:       String, // 起案者の名前
+            account_title_code: String, // 勘定科目のコード
+            account_title_name: String, // 勘定科目の名前
+            breakdowns: [{              // 購入した物品の詳細
+                date:     String,   // 購入日*3
+                article:  String,   // 購入した物品の品名
+                quantity: Int,      // 購入した物品の個数
+                price:    Int,      // 購入した物品の単価
+                note:     String    // 摘要・備考
+            }]
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+2. 以下の何れかの値を取る
+    * 'APPROVING': 承認待ち
+    * 'APPROVED':  承認済み
+    * 'REJECTED':  却下
+3. フォーマットは YYYY/MM/DD
 
 
 ### 動作
