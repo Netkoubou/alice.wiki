@@ -650,7 +650,7 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
     {
         department_code:    String, // 経費の請求先となる部門診療科
         account_title_code: String, // 勘定科目
-        cost_remark:             String, // 備考・連絡欄
+        cost_remark:        String, // 備考・連絡欄
         breakdowns: [{
             article:  String,   // 経費で購入した品目
             date:     String,   // 品目を購入した日付 *1
