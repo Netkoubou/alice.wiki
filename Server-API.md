@@ -13,6 +13,7 @@
 * [pickMenuItemsToApplyCost](#pickMenuItemsToApplyCost)
 * [bookCost](#bookCost)
 * [lookupCosts](#lookupCosts)
+* [fixCost](#fixCost)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -747,3 +748,40 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 * privileged.approve が偽
     * ログインしているユーザが起案した経費精算 及び
     * departments.approve が真となっている部門診療科の経費精算
+
+
+# <a name="fixCost">fixCost
+### 概要
+
+経費の精算申請を承認 / 却下する。
+
+
+### 入力 - POST
+
+    {
+        cost_code:   String,    // 経費の精算申請のコード
+        cost_remark: String,    // 備考・連絡欄
+        cost_state:  String     // 経費精算の状態の遷移先 (承認若しくは却下)*1
+    }
+
+1. 以下の何れかの値を取る
+    * 'APPROVED': 承認済み
+    * 'REJECTED': 却下
+
+
+### 出力
+
+    {
+        status:  Int,   // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+経費の精算申請の状態を cost_state に遷移させる。
+この時、経費の精算申請の確定日時も併わせて記録しておく。
