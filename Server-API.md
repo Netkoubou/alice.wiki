@@ -741,4 +741,9 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 
 ### 動作
 
-説明するまでもないので割愛。
+ログインしているユーザの権限によって、検索対象が異なる。
+
+* privileged.approve が真: 全経費精算申請が検索対象
+* privileged.approve が偽
+    * ログインしているユーザが起案した経費精算 及び
+    * departments.approve が真となっている部門診療科の経費精算
