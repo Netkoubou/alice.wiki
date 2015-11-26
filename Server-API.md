@@ -708,7 +708,8 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
     {
         status:  Int,   // *1
         costs: [{
-            cost_code:          String, // 経費の精算申請番号
+            cost_id:            Int,    // 経費の精算申請の番号
+            cost_code:          String, // 経費の精算申請の起案番号
             cost_remark:        String, // 備考・連絡欄
             cost_state:         String, // 経費の精算申請の状態 *2
             department_code:    String, // 経費精算の申請元である部門診療科のコード
@@ -759,7 +760,8 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 ### 入力 - POST
 
     {
-        cost_code:   String,    // 経費の精算申請のコード
+        cost_id:     Int,       // 経費の精算申請番号
+        cost_code:   String,    // 経費の精算申請の起案番号
         cost_remark: String,    // 備考・連絡欄
         cost_state:  String     // 経費精算の状態の遷移先 (承認若しくは却下)*1
     }
