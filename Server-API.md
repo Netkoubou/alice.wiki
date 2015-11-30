@@ -15,6 +15,7 @@
 * [lookupCosts](#lookupCosts)
 * [fixCost](#fixCost)
 * [tellAvailableDepartments](#tellAvailableDepartments)
+* [listUsers](#listUsers)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -823,3 +824,55 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 
 ログインしているユーザに user.privileged.administrate が立っている場合、全部門診療科を返す。
 そうでなければ user.departments の administrate が立っている部門診療科を返す。
+
+
+# <a name="listUsers">listUsers
+### 概要
+
+部門診療科に所属しているユーザの一覧を返す。
+
+
+### 入力 - POST
+
+    {
+        department_code: String
+    }
+
+
+### 出力
+
+    {
+        status: Int,    // *1
+        users: [{       // *2
+            account: String,
+            name:    String,
+            tel:     String,
+            email:   String,
+            privileged: {
+                administrate:     Bool,   // 予算、ユーザなどの管理権限
+                draft_ordinarily: Bool,   // 通常発注の起案権限
+                draft_urgently:   Bool,   // 緊急発注の起案権限
+                process_order:    Bool,   // 承認済み発注の処理 (納品処理など) 権限
+                approve:          Bool    // 全発注 / 経費精算の承認権限
+            },
+            departments: [{
+                code:             String, // このユーザが所属する部門診療科のコード
+                administrate:     Bool,   // 当該部門診療科での予算、ユーザなどの管理権限
+                draft_ordinarily: Bool,   // 当該部門診療科での通常発注起案権限
+                draft_urgently:   Bool,   // 当該部門診療科での緊急発注起案権限
+                process_order:    Bool,   // 当該部門診療科での承認済み発注の処理権限 (納品処理など)
+                approve:          Bool    // 当該部門診療科での全発注 / 経費精算の承認権限
+            }]
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 認証成功
+    * 1: 認証失敗 (アカウントとパスワードが不一致)
+    * 2-244: 予約
+    * 255: サーバエラー
+2. 認証失敗時には不要
+
+### 動作
+
+説明するまでもないので割愛
