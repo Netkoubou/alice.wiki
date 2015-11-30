@@ -14,6 +14,7 @@
 * [bookCost](#bookCost)
 * [lookupCosts](#lookupCosts)
 * [fixCost](#fixCost)
+* [tellAvailableDepartments](#tellAvailableDepartments)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -615,11 +616,11 @@ registerFooterMessage() で登録されたフッタに表示するメッセー�
 
     {
         status:  Int,   // *1
-        departments: [{
+        departments: [{ // *2
             code: String,   // 個々の部門診療科に割り当てられたコード
             name: String    // その部門診療科の名称 (表示用)
         }],
-        account_titles: [{
+        account_titles: [{  //*2
             code: String,   // 個々の勘定科目に割り当てられたコード
             name: String    // その勘定科目の名前 (表示用)
         }]
@@ -629,7 +630,7 @@ registerFooterMessage() で登録されたフッタに表示するメッセー�
     * 0: 成功
     * 1-254: 予約
     * 255: サーバエラー
-
+2. 成功しなかった場合には不要
 
 ### 動作
 
@@ -707,14 +708,14 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 
     {
         status:  Int,   // *1
-        costs: [{
+        costs: [{       // *2
             cost_id:            Int,    // 経費の精算申請の番号
             cost_code:          String, // 経費の精算申請の起案番号
             cost_remark:        String, // 備考・連絡欄
-            cost_state:         String, // 経費の精算申請の状態 *2
+            cost_state:         String, // 経費の精算申請の状態 *3
             department_code:    String, // 経費精算の申請元である部門診療科のコード
             department_name:    String, // 経費精算の申請元である部門診療科の名前
-            drafting_date:      String, // 起案日 *3
+            drafting_date:      String, // 起案日 *4
             drafter_code:       String, // 起案者のユーザコード
             drafter_account:    String, // 起案者のアカウント
             drafter_name:       String, // 起案者の名前
@@ -734,11 +735,12 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
     * 0: 成功
     * 1-254: 予約
     * 255: サーバエラー
-2. 以下の何れかの値を取る
+2. 成功しなかった場合には不要
+3. 以下の何れかの値を取る
     * 'APPROVING': 承認待ち
     * 'APPROVED':  承認済み
     * 'REJECTED':  却下
-3. フォーマットは YYYY/MM/DD
+4. フォーマットは YYYY/MM/DD
 
 
 ### 動作
@@ -787,3 +789,37 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 
 経費の精算申請の状態を cost_state に遷移させる。
 また、この時の日付を確定日として記録しておく。
+
+
+# <a name="tellAvailableDepartments">tellAvailableDepartments
+### 概要
+
+ログインしているユーザの管理対象である部門診療科の一覧を返す。
+
+
+### 入力 - GET
+
+なし
+
+
+### 出力
+
+    {
+        status: Int,    // *1
+        departments: [{ // *2
+            code: String,   // 個々の部門診療科に割り当てられたコード
+            name: String    // その部門診療科の名称 (表示用)
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+2. 成功しなかった場合には不要
+
+
+### 動作
+
+ログインしているユーザに user.privileged.administrate が立っている場合、全部門診療科を返す。
+そうでなければ user.departments の administrate が立っている部門診療科を返す。
