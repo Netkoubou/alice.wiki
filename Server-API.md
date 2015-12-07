@@ -16,6 +16,8 @@
 * [fixCost](#fixCost)
 * [tellAvailableDepartments](#tellAvailableDepartments)
 * [listUsers](#listUsers)
+* [registerUser](#registerUser)
+* [eraseUser](#eraseUser)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -41,11 +43,11 @@
                 administrate:     Bool,   // 予算、ユーザなどの管理権限
                 draft_ordinarily: Bool,   // 通常発注の起案権限
                 draft_urgently:   Bool,   // 緊急発注の起案権限
-                process_order:    Bool,   // 承認済み発注の処理 (納品処理など) 権限
-                approve:          Bool    // 全発注 / 経費精算の承認権限
+                process_order:    Bool,   // 発注の (納品などの) 処理権限
+                approve:          Bool    // 発注 / 経費精算の承認権限
             },
             departments: [{
-                code:             String, // このユーザが所属する部門診療科のコード
+                code:             String, // ユーザが所属する部門診療科のコード
                 administrate:     Bool,   // 当該部門診療科での予算、ユーザなどの管理権限
                 draft_ordinarily: Bool,   // 当該部門診療科での通常発注起案権限
                 draft_urgently:   Bool,   // 当該部門診療科での緊急発注起案権限
@@ -875,3 +877,82 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 ### 動作
 
 説明するまでもないので割愛
+
+
+# <a name="registerUser">registerUser
+### 概要
+
+新規ユーザを登録する。
+
+
+### 入力 - POST
+
+    {
+        account:    String, // アカウント
+        name:       String, // 氏名
+        passphrase: String, // パスワード
+        tel:        String, // 内線番号
+        email:      String, // メールアカウント
+        privileged: {   // 以下を全部門診療科に跨って処理する特権
+            administrate:     Bool,     // 予算、ユーザなどの管理権限
+            draft_ordinarily: Bool,     // 通常発注の起案権限
+            draft_urgently:   Bool,     // 緊急発注の起案権限
+            process_order:    Bool,     // 発注の (納品などの) 処理権限
+            approve:          Bool      // 発注 / 経費生産の承認権限
+        },
+        departments: [{
+            code:             String, // ユーザが所属する部門診療科のコード
+            administrate:     Bool,   // 当該部門診療科での予算、ユーザなどの管理権限
+            draft_ordinarily: Bool,   // 当該部門診療科での通常発注起案権限
+            draft_urgently:   Bool,   // 当該部門診療科での緊急発注起案権限
+            process_order:    Bool,   // 当該部門診療科での承認済み発注の処理権限 (納品処理など)
+            approve:          Bool    // 当該部門診療科での全発注 / 経費精算の承認権限
+        }]
+    }
+
+
+### 出力
+    {
+        status: Int     // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 登録成功
+    * 1: アカウント重複
+    * 2-244: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+アカウントが既に (eraseUser で) 消去したユーザと重複した場合も status: 1 を返すこと。
+それ以外、特に説明するまでもないので割愛。
+
+
+# <a name="eraseUser">eraseUser
+### 概要
+
+登録されたユーザを消去 (されてしまったかのように) する
+
+
+### 入力 - POST
+
+    {
+        account: String
+    }
+
+
+### 出力
+
+    {
+        status: Int     // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+### 動作
+
+説明するまでもないので割愛。
