@@ -849,7 +849,6 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
         users: [{       // *2
             account: String,
             name:    String,
-            tel:     String,
             email:   String,
             privileged: {
                 administrate:     Bool,   // 予算、ユーザなどの管理権限
@@ -892,7 +891,6 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
         account:    String, // アカウント
         name:       String, // 氏名
         passphrase: String, // パスワード
-        tel:        String, // 内線番号
         email:      String, // メールアカウント
         privileged: {   // 以下を全部門診療科に跨って処理する特権
             administrate:     Bool,     // 予算、ユーザなどの管理権限
@@ -942,7 +940,6 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
         account:    String, // アカウント
         name:       String, // 氏名
         passphrase: String, // パスワード
-        tel:        String, // 内線番号
         email:      String, // メールアカウント
         privileged: {   // 以下を全部門診療科に跨って処理する特権
             administrate:     Bool,     // 予算、ユーザなどの管理権限
