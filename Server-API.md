@@ -417,6 +417,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             drafter_account: String,    // 起案者のアカウント
             department_code: String,    // 発注元 部門診療科のコード
             department_name: String,    // 発注先 部門診療科の名前
+            department_tel:  String,    // 発注先 部門診療科の外線番号
             trader_code:     String,    // 発注先 販売元のコード
             trader_name:     String,    // 発注先 販売元の名前
             products: [{                // 発注する物品の一覧
