@@ -253,7 +253,7 @@ ID (code) と名前 (name)。
 
     {
         status:        Int,     // *1
-        order_id:      Int,     // 発注番号 (発注にユニークな番号、DB 内部で利用) *2
+        order_id:      Int,     // 発注番号 (個々の発注でユニークな番号、DB 内部で利用) *2
         order_code:    String,  // 起案番号 *2
         order_version: Int      // (付与された) 発注のバージョン番号 *2
     }
@@ -848,6 +848,7 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
     {
         status: Int,    // *1
         users: [{       // *2
+            id:      Int,       // ユーザ番号 (個々のユーザでユニークな番号、DB 内部で利用)
             account: String,
             name:    String,
             email:   String,
@@ -938,6 +939,7 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 ### 入力 - POST
 
     {
+        id:         Int,    // ユーザ番号 (個々のユーザでユニークな番号、DB 内部で利用)
         account:    String, // アカウント
         name:       String, // 氏名
         passphrase: String, // パスワード
@@ -994,6 +996,7 @@ updateOrder の products と同様、DB に登録されている所属する部�
 ### 入力 - POST
 
     {
+        id:      Int,    // ユーザ番号 (個々のユーザでユニークな番号、DB 内部で利用)
         account: String
     }
 
