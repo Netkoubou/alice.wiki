@@ -293,7 +293,8 @@ DB に登録されている既存の発注を更新する。
             quantity:       Int,    // 物品の発注数量
             state:          String, // 物品の発注の状態*2
             billing_amount: Int     // 請求額
-        }]
+        }],
+        completed_date:  String     // 発注の完了した日付け*3
     }
 
 1. 以下の何れかの値を取る
@@ -307,6 +308,7 @@ DB に登録されている既存の発注を更新する。
     * 'ORDERED': 発注済み
     * 'CANCELED': キャンセル
     * 'DELIVERED': 納品済み
+3. 未だ発注が完了していない (全物品が納入されていない) 場合は空文字列
 
 
 ### 出力
@@ -431,9 +433,10 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
                 state:     String,  // 個々の物品の発注の状態 *6
                 billing_amount: Int // 請求額
             }],
-            last_modified_date: String,     // 最後に発注の状態を変更した日*5
-            last_modifier_code: String,     // 最後に発注の状態を変更したユーザのコード
-            last_modifier_account: String   // 最後に発注の状態を変更したユーザのアカウント
+            last_modified_date:    String,  // 最後に発注の状態を変更した日*5
+            last_modifier_code:    String,  // 最後に発注の状態を変更したユーザのコード
+            last_modifier_account: String,  // 最後に発注の状態を変更したユーザのアカウント
+            completed_date:        String
         }],
     }
 
