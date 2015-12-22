@@ -20,6 +20,12 @@
 * [updateUser](#updateUser)
 * [eraseUser](#eraseUser)
 
+* [pickMenuItemsToManageProducts](#pickMenuItemsToManageProducts)
+* [searchProducts](#searchProducts)
+* [registerProduct](#registerProduct)
+* [updateProduct](#updateProduct)
+* [eraseProduct](#eraseProduct)
+
 # <a name="authenticateUser">authenticateUser
 ### 概要
 
@@ -102,13 +108,12 @@
 ### 概要
 
 通常 / 緊急発注ページの検索ペインにある、
-以下の 3 つのプルダウンメニューの作成用。
+以下の 3 つのプルダウンメニューを作成するために、
+それぞれのメニューの項目を返す。
 
 1. 部門診療科(department)
 2. 品目 (category)
 3. 販売元 (trader)
-
-それぞれのメニューの項目を返す。
 
 
 ### 入力 - GET
@@ -180,7 +185,7 @@ ID (code) と名前 (name)。
         department_code: String,    // 物品を発注可能な部門診療科のコード
         category_code:   String,    // 物品の品目のコード
         trader_code:     String,    // 物品の販売元のコード
-        search_text:     String     // 物品を自由に検索するためのテキスト
+        search_text:     String     // 物品名で自由に検索するためのテキスト
     }
 
 1. 以下の何れかの値を取る
@@ -217,10 +222,10 @@ ID (code) と名前 (name)。
 以下の条件全てに合致する (つまり AND で結合される) 物品を検索して、返す。
 
 1. order_type の発注区分で取り扱うことができ、
-2. 且つ department_code が示す部門診療科が発注可能で、
+2. 且つ department_code が示す部門診療科が発注可能で (全部門診療科で購入可能な物品を含む)
 3. 且つ category_code が示す品目に所属し、
 4. 且つ trader_code が示す販売元が取り扱っていて、
-5. 更に search_text のテキストを (データの何れかに) 含んでいる
+5. 更に search_text のテキストを物品名に含んでいる
 
 条件が空の場合は、検索条件から外れる。
 
@@ -1018,3 +1023,214 @@ updateOrder の products と同様、DB に登録されている所属する部�
 ### 動作
 
 説明するまでもないので割愛。
+
+
+# <a name="pickMenuItemsToManageProducts">pickMenuItemsToManageProducts
+### 概要
+
+物品登録ページの、以下を選択するプルダウンメニューを作成するために、
+それぞれのメニューの項目を返す。
+
+1. 全ての部門診療科(department)
+2. 全ての品目 (category)
+3. 全ての販売元 (trader)
+
+
+### 入力 - GET
+
+なし
+
+### 出力
+
+    {
+        status: Int,    // *1
+        departments: [{     // *2
+            code: String,   // 個々の部門診療科に割り当てられたコード
+            name: String    // その部門診療科の名称 (表示用)
+        }],
+
+        categories: [{      // *2
+            code: String,   // 個々の品目に割り当てられたコード
+            name: String    // その品目の名称 (表示用)
+        }],
+
+        traders: [{         // *2
+            code: String,   // 個々の販売元に割り当てられたコード
+            name: String    // その販売元の名称 (表示用)
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+2. 成功しなかった場合には不要
+
+
+### 動作
+
+pickMenuItemsForSearchPane と良く似ているが、
+こちらはログインしているユーザの所属部門診療科に関係なく、
+DB に登録されている全ての項目 (但し削除された項目を除く) を返す点が異なる。
+それ以外は、入力も出力のデータ形式も同じ。
+
+
+# <a name="searchProducts">searchProducts
+### 概要
+
+検索条件に合致する物品を返す。
+
+
+### 入力 - POST
+
+    {
+        department_code: String,    // 物品を発注可能な部門診療科のコード
+        category_code:   String,    // 物品の品目コード
+        trader_code:     String,    // 物品の販売元のコード
+        search_text:     String     // 物品名で自由に検索するためのテキスト
+    }
+        
+
+### 出力
+
+    {
+        status: Int,    // *1
+        products: [{    // *2
+            code:             String,       // 物品のコード
+            name:             String,       // 物品の品名
+            category_code:    String,       // 物品の所属する品目のコード
+            maker:            String,       // 物品の製造元
+            is_common_item:   Bool,         // 全部門診療科で購入可能であることを示すフラグ
+            department_codes: [ String ],   // 物品を購入できる部門診療科のコードの配列
+            trader_code:      String,       // 物品の販売元のコード
+            min_price:        Float,        // 最安単価
+            cur_price:        Float,        // 現在単価
+            max_price:        Float,        // 最高単価
+            note:             String,       // 備考
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+以下の条件に合致する (つまり AND で結合される) 物品を検索して、返す。
+
+1. 且つ department_code が示す部門診療科が発注可能で (全部門診療科で購入可能な物品を含む)
+2. 且つ category_code が示す品目に所属し、
+3. 且つ trader_code が示す販売元が取り扱っていて、
+4. 更に search_text のテキストを物品名に含んでいる
+
+条件が空の場合は、検索条件から外れる。
+
+
+# <a name="registerProduct">registerProduct
+### 概要
+
+新規に物品を登録する。
+
+
+### 入力 - POST
+
+    {
+        name:             String,       // この物品の品名
+        category_code:    String,       // この物品の所属する品目のコード
+        maker:            String,       // この物品の製造元
+        is_common_item:   Bool,         // この物品が全部門診療科で購入可能であることを示すフラグ
+        department_codes: [ String ],   // この物品を購入可能な部門診療科のコードの配列
+        trader_code:      String,       // この物品の販売元のコード
+        min_price:        Float,        // この物品の最安単価
+        cur_price:        Float,        // この物品の現在単価
+        max_price:        Float,        // この物品の最高単価
+        note:             String,       // この物品の備考
+    }
+
+### 出力
+
+    {
+        status: Int // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+自明なので割愛
+
+
+# <a name="updateProduct">updateProduct
+### 概要
+
+既に登録されている物品情報を更新する。
+
+
+### 入力 - POST
+
+    {
+        code:             String,       // この物品のコード
+        name:             String,       // この物品の品名
+        category_code:    String,       // この物品の所属する品目のコード
+        maker:            String,       // この物品の製造元
+        is_common_item:   Bool,         // この物品が全部門診療科で購入可能であることを示すフラグ
+        department_codes: [ String ],   // この物品を購入可能な部門診療科のコードの配列
+        trader_code:      String,       // この物品の販売元のコード
+        min_price:        Float,        // この物品の最安単価
+        cur_price:        Float,        // この物品の現在単価
+        max_price:        Float,        // この物品の最高単価
+        note:             String,       // この物品の備考
+    }
+
+### 出力
+
+    {
+        status: Int // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+code で識別される物品の情報を、受信した情報で丸ごと置き換える。
+
+
+# <a name="eraseProduct">eraseProduct
+### 概要
+
+指定された物品情報を消去する。
+
+
+### 入力 - POST
+
+    {
+        code: String    // 消去する物品のコード
+    }
+
+
+### 出力
+
+    {
+        status: Int // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+自明なので割愛
