@@ -19,7 +19,6 @@
 * [registerUser](#registerUser)
 * [updateUser](#updateUser)
 * [eraseUser](#eraseUser)
-
 * [pickMenuItemsToManageProducts](#pickMenuItemsToManageProducts)
 * [searchProducts](#searchProducts)
 * [registerProduct](#registerProduct)
