@@ -24,6 +24,12 @@
 * [registerProduct](#registerProduct)
 * [updateProduct](#updateProduct)
 * [eraseProduct](#eraseProduct)
+* [tellAllDepartments](#tellAllDepartments)
+* [tellAllCategories](#tellAllCategories)
+* [tellAllTraders](#tellAllTraders)
+* [registerItem](#registerItem)
+* [updateItem](#updateItem)
+* [eraseItem](#eraseItem)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -1229,6 +1235,275 @@ code で識別される物品の情報を、受信した情報で丸ごと置き
     * 1-254: 予約
     * 255: サーバエラー
 
+
+### 動作
+
+自明なので割愛
+
+
+# <a name="tellAllDepartments">tellAllDepartments
+### 概要
+
+DB に登録されている部門診療科を全て返す。
+
+
+### 入力 - GET
+
+なし
+
+
+### 出力
+    {
+        status: Int,    // *1
+        departments: [{ // *2
+            code: String,   // 部門診療科のコード
+            name: String,   // 部門診療科の名前
+            abbr: String,   // 部門診療科の略称
+            tel:  String    // 部門診療科の電話番号
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 認証成功
+    * 1-244: 予約
+    * 255: サーバエラー
+2. 成功しなかった場合には不要
+
+
+### 動作
+
+自明なので割愛
+
+
+# <a name="tellAllCategories">tellAllCategories
+### 概要
+
+DB に登録されている品目を全て返す。
+
+
+### 入力 - GET
+
+なし
+
+
+### 出力
+    {
+        status: Int,    // *1
+        categories: [{  // *2
+            code: String,   // 品目のコード
+            name: String    // 品目の名前
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 認証成功
+    * 1-244: 予約
+    * 255: サーバエラー
+2. 成功しなかった場合には不要
+
+
+### 動作
+
+自明なので割愛
+
+
+# <a name="tellAllTraders">tellAllTraders
+### 概要
+
+DB に登録されている販売元を全て返す。
+
+
+### 入力 - GET
+
+なし
+
+
+### 出力
+    {
+        status: Int,    // *1
+        traders: [{     // *2
+            code:          String,  // 販売元のコード
+            name:          String,  // 販売元の名前
+            tel:           String,  // 販売元の電話番号
+            fax:           String,  // 販売元の FAX 番号
+            email:         String,  // 販売元の E-Mail アドレス
+            communication: String   // 発注方法
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 認証成功
+    * 1-244: 予約
+    * 255: サーバエラー
+2. 成功しなかった場合には不要
+
+
+### 動作
+
+自明なので割愛
+
+
+# <a name="registerItem">registerItem
+### 概要
+
+入力で指定された、以下の何れかの項目を登録する。
+
+* 部門診療科
+* 品目
+* 販売元
+
+
+### 入力 - POST
+
+##### 部門診療科を登録する場合
+
+    {
+        target: 'DEPARTMENTS',
+        item:   {
+            name: String,   // 部門診療科名
+            abbr: String,   // 部門診療科の略称
+            tel:  String,   // 部門診療科の電話番号
+        }
+    }
+
+##### 品目を登録する場合
+
+    {
+        target: 'CATEGORIES',
+        item:   {
+            name: String,   // 品目名
+        }
+    }
+
+##### 販売元を登録する場合
+
+    {
+        target: 'TRADERS',
+        item:   {
+            name:          String,   // 販売元名
+            tel:           String,   // 販売元の電話番号
+            fax:           String,   // 販売元の FAX 番号
+            email:         String,   // 販売元の E-Mail アドレス
+            communication: String,   // 発注方法
+        }
+    }
+
+
+### 出力
+    {
+        status: Int,    // *1
+        code:   String  // 登録時に付与されたユニークなコード
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 認証成功
+    * 1-244: 予約
+    * 255: サーバエラー
+2. 成功しなかった場合には不要
+
+
+### 動作
+
+自明なので割愛
+
+
+# <a name="updateItem">updateItem
+### 概要
+
+入力で指定された、以下の何れかの項目を更新する。
+
+* 部門診療科
+* 品目
+* 販売元
+
+
+### 入力 - POST
+
+##### 部門診療科を更新する場合
+
+    {
+        target: 'DEPARTMENTS',
+        item:   {
+            code: String,   // 更新する部門診療科のコード
+            name: String,   // 部門診療科名
+            abbr: String,   // 部門診療科の略称
+            tel:  String,   // 部門診療科の電話番号
+        }
+    }
+
+##### 品目を登録する場合
+
+    {
+        target: 'CATEGORIES',
+        item:   {
+            code: String,   // 品目のコード
+            name: String,   // 品目名
+        }
+    }
+
+##### 販売元を登録する場合
+
+    {
+        target: 'TRADERS',
+        item:   {
+            code:          String,   // 販売元のコード
+            name:          String,   // 販売元名
+            tel:           String,   // 販売元の電話番号
+            fax:           String,   // 販売元の FAX 番号
+            email:         String,   // 販売元の E-Mail アドレス
+            communication: String,   // 発注方法
+        }
+    }
+
+
+### 出力
+    {
+        status: Int,    // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 認証成功
+    * 1-244: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+code で識別される項目 (部門診療科、品目若しくは販売元の何れか) を、
+送信されてきたデータで (変更があるなしに係わらず) 置き換える。
+
+
+# <a name="eraseItem">eraseItem
+### 概要
+
+入力で指定された、以下の何れかの項目を削除する。
+
+* 部門診療科
+* 品目
+* 販売元
+
+
+### 入力 - POST
+    {
+        target: String,     // *1
+        code:   String      // 消去対象 (項目) のコード
+    }
+
+1. 以下の何れかの文字列をとる
+    * 'DEPARTMENTS' (部門診療科を削除する場合)
+    * 'CATEGORIES'  (品目を削除する場合)
+    * 'TRADERS'     (販売元を削除する場合)
+
+
+### 出力
+    {
+        status: Int //*1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 認証成功
+    * 1-244: 予約
+    * 255: サーバエラー
 
 ### 動作
 
