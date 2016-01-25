@@ -30,6 +30,9 @@
 * [registerItem](#registerItem)
 * [updateItem](#updateItem)
 * [eraseItem](#eraseItem)
+* [collectBudgetsAndIncomes](#collectBudgetsAndIncomes)
+* [bookBudgetsAndIncomes](#bookBudgetsAndIncomes)
+* [computeOutgoes](#computeOutgoes)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -1508,3 +1511,128 @@ code で識別される項目 (部門診療科、品目若しくは販売元の�
 ### 動作
 
 自明なので割愛
+
+
+# <a name="collectBudgetsAndIncomes">collectBudgetsAndIncomes
+### 概要
+
+各部門診療科の、指定された年度の予算と、各月の収入の一覧を返す。
+
+
+### 入力 - POST
+
+    {
+        year: Int   // 年度 (もちろん西暦)
+    }
+
+
+### 出力
+
+    {
+        status: Int,            // *1
+        budgets_and_incomes: [{ // *2
+            department_code: String,    // 部門診療科のコード
+            department_name: String,    // 部門診療科の名前
+            budget:          Int,       // 部門診療科に割り当てられた、入力で指定された年度の予算額
+            incomes:         [Int]      // *3
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+2. 成功しなかった場合には不要
+3. 4 月から翌年 3 月までの収入、即ち 12 個の整数値が並ぶ
+
+
+### 動作
+
+ある部門診療科が入力で指定された年度の途中で消去されていても、その部門診療科は返ることに注意 (翌年度からは消える)。
+また、入力で指定された年度が、去年度以前であるのか、今年度であるのかで、返す部門診療科は以下のように異なる (場合がある)。
+
+##### 去年度以前
+
+データは fix されているものとして、記録された部門診療科のみ返す。
+
+
+##### 今年度
+
+年度の途中で新たに追加された (未だ記録されていない) 部門診療科があれば、その診療科も返す (この API が発行された時点では、その診療科を記録する必要はない。次の bookBudgetsAndIncomes で記録する)。
+その時、予算と各月の収入は 0 で初期化する。
+
+
+# <a name="bookBudgetsAndIncomes">bookBudgetsAndIncomes
+
+### 概要
+
+各部門診療科の、指定された年度の予算と、各月の収入の一覧を記録する。
+
+
+### 入力 - POST
+
+    {
+        year: Int,                      // 年度
+        budgets_and_incomes: [{
+            department_code: String,    // 部門診療科のコード
+            budget:          Int,       // その部門診療科のその年度の予算額
+            incomes:         [Int]      // *1
+        }]
+    }
+
+1. 4 月から翌年 3 月までの収入、即ち 12 個の整数値が並ぶ
+
+
+### 出力
+
+    {
+        status: Int     // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+
+### 動作
+
+当該年度に、指定された部門診療科が既に記録されていれば、指定されたデータで上書きする。
+存在しなければ、新たに記録する。
+
+
+# <a name="computeOutgoes">computeOutgoes
+
+### 概要
+
+確定済みの発注と、確定済みの経費申請から、指定された年度の各部門診療科の各月の出費を計算して返す。
+
+
+### 入力 - POST
+
+    {
+        year: Int   // 年度
+    }
+
+
+### 出力
+    {
+        status: Int,    // *1
+        outgoes: [{     // *2
+            department_code: String,    // 部門診療科のコード
+            department_name: String,    // 部門診療科の名前
+            outgoes:         [Int]      // *3
+        }]
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+2. 成功しなかった場合には不要
+3. 4 月から翌年 3 月までの出費、即ち 12 個の整数値が並ぶ
+
+
+### 動作
+
+
