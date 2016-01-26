@@ -786,12 +786,14 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
         cost_id:     Int,       // 経費の精算申請番号
         cost_code:   String,    // 経費の精算申請の起案番号
         cost_remark: String,    // 備考・連絡欄
-        cost_state:  String     // 経費精算の状態の遷移先 (承認若しくは却下)*1
+        cost_state:  String,    // 経費精算の状態の遷移先 (承認若しくは却下)*1
+        fixed_date:  String     // 承認 / 却下日 *2
     }
 
 1. 以下の何れかの値を取る
     * 'APPROVED': 承認済み
     * 'REJECTED': 却下
+2. フォーマットは YYYY/MM/DD
 
 
 ### 出力
