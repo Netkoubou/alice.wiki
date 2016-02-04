@@ -748,7 +748,8 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
                 quantity: Int,      // 購入した物品の個数
                 price:    Int,      // 購入した物品の単価
                 note:     String    // 摘要・備考
-            }]
+            }],
+            fixed_date: String  // 承認日 *4
         }]
     }
 
