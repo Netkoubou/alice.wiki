@@ -405,7 +405,6 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
         state: {
             is_requesting: Bool,    // 発注が依頼中
             is_approving:  Bool,    // 発注が承認待ち
-            is_denied:     Bool,    // 発注は否認された
             is_approved:   Bool,    // 発注は承認済み
             is_nullified:  Bool,    // 発注は無効
             is_completed:  Bool     // 発注は完了
