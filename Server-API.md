@@ -1428,8 +1428,8 @@ DB に登録されている販売元を全て返す。
 
     {
         target: 'DEPARTMENTS',
+        code:   String,     // 更新する部門診療科のコード
         item:   {
-            code: String,   // 更新する部門診療科のコード
             name: String,   // 部門診療科名
             abbr: String,   // 部門診療科の略称
             tel:  String,   // 部門診療科の電話番号
@@ -1440,8 +1440,8 @@ DB に登録されている販売元を全て返す。
 
     {
         target: 'CATEGORIES',
+        code:   String,     // 品目のコード
         item:   {
-            code: String,   // 品目のコード
             name: String,   // 品目名
         }
     }
@@ -1450,13 +1450,13 @@ DB に登録されている販売元を全て返す。
 
     {
         target: 'TRADERS',
+        code:   String,             // 販売元のコード
         item:   {
-            code:          String,   // 販売元のコード
-            name:          String,   // 販売元名
-            tel:           String,   // 販売元の電話番号
-            fax:           String,   // 販売元の FAX 番号
-            email:         String,   // 販売元の E-Mail アドレス
-            communication: String,   // 発注方法
+            name:          String,  // 販売元名
+            tel:           String,  // 販売元の電話番号
+            fax:           String,  // 販売元の FAX 番号
+            email:         String,  // 販売元の E-Mail アドレス
+            communication: String,  // 発注方法
         }
     }
 
@@ -1475,7 +1475,7 @@ DB に登録されている販売元を全て返す。
 ### 動作
 
 code で識別される項目 (部門診療科、品目若しくは販売元の何れか) を、
-送信されてきたデータで (変更があるなしに係わらず) 置き換える。
+送信されてきたデータの item で (変更があるなしに係わらず) 置き換える。
 
 
 # <a name="eraseItem">eraseItem
