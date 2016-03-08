@@ -169,8 +169,11 @@
 
 ##### departments
 
-ログインしているユーザが所属しており、且つ order_type の発注権限を持つ部門診
-療科 (ユーザの所属が SPD 以外) のID (code) と名前 (name)。
+order_type が ORDINALY_ORDER で、且つログインしているユーザが privileged.draft_ordinarily 権限を持つ場合、全部門診療科の ID (code) と名前 (name) が返る。
+
+order_type が URGENCY_ORDER で、且つログインしているユーザが privileged.draft_urgently 権限を持つ場合、全部門診療科の ID と名前が返る。
+
+そうでない場合、ログインしているユーザが所属しており、且つ order_type の発注権限を持つ部門診療科のID と名前が返る。
 
 ##### categories
 
