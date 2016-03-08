@@ -124,9 +124,15 @@
 3. 販売元 (trader)
 
 
-### 入力 - GET
+### 入力 - POST
 
-なし
+    {
+        order_type: String  // 発注区分 *1
+    }
+
+1. 以下の何れかの値を取る
+    * 'ORDINARY_ORDER': 通常発注
+    * 'URGENCY_ORDER': 緊急発注
 
 
 ### 出力
@@ -163,9 +169,8 @@
 
 ##### departments
 
-ログインしているユーザの所属する部門診療科 (ユーザの所属が SPD 以外)、
-若しくは発注を代理できる部門診療科 (ユーザの所属が SPD の場合) の、
-ID (code) と名前 (name)。
+ログインしているユーザが所属しており、且つ order_type の発注権限を持つ部門診
+療科 (ユーザの所属が SPD 以外) のID (code) と名前 (name)。
 
 ##### categories
 
