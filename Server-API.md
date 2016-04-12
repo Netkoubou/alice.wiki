@@ -427,21 +427,22 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
     {
         status: Int,    // *1
         orders: [{      // *2
-            order_id:        Int,       // 発注番号
-            order_code:      String,    // 起案番号
-            order_type:      String,    // 発注区分 *3
-            order_state:     String,    // 発注の状態 *4
-            order_remark:    String,    // 発注の備考 (否認の理由など）
-            order_version:   Int,       // 発注のバージョン番号
-            drafting_date:   String,    // 起案日*5
-            drafter_code:    String,    // 起案者のユーザコード
-            drafter_account: String,    // 起案者のアカウント
-            department_code: String,    // 発注元 部門診療科のコード
-            department_name: String,    // 発注先 部門診療科の名前
-            department_tel:  String,    // 発注先 部門診療科の外線番号
-            trader_code:     String,    // 発注先 販売元のコード
-            trader_name:     String,    // 発注先 販売元の名前
-            products: [{                // 発注する物品の一覧
+            order_id:             Int,      // 発注番号
+            order_code:           String,   // 起案番号
+            order_type:           String,   // 発注区分 *3
+            order_state:          String,   // 発注の状態 *4
+            order_remark:         String,   // 発注の備考 (否認の理由など）
+            order_version:        Int,      // 発注のバージョン番号
+            drafting_date:        String,   // 起案日*5
+            drafter_code:         String,   // 起案者のユーザコード
+            drafter_account:      String,   // 起案者のアカウント
+            department_code:      String,   // 発注元 部門診療科のコード
+            department_name:      String,   // 発注先 部門診療科の名前
+            department_tel:       String,   // 発注先 部門診療科の外線番号
+            trader_code:          String,   // 発注先 販売元のコード
+            trader_name:          String,   // 発注先 販売元の名前
+            trader_communication: String,   // 発注先への発注方法 
+            products: [{                // 発注する物品の一覧*6
                 code:      String,  // 物品のコード
                 name:      String,  // 物品の品名
                 maker:     String,  // 物品のメーカの名前
@@ -449,7 +450,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
                 cur_price: Float,   // 物品の現在の単価
                 max_price: Float,   // 物品の単価の最高値
                 quantity:  Int,     // 物品の発注数量
-                state:     String,  // 個々の物品の発注の状態 *6
+                state:     String,  // 個々の物品の発注の状態 *7
                 billing_amount: Int // 請求額
             }],
             last_modified_date:    String,  // 最後に発注の状態を変更した日*5
@@ -475,6 +476,10 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
     * 'COMPLETED': 完了
 5. フォーマットは YYYY/MM/DD
 6. 以下の何れかの値を取る
+    * 'fax': FAX で発注
+    * 'tel': 電話で発注
+    * 'email': e-mail で発注
+7. 以下の何れかの値を取る
     * 'UNORDERED': 未発注
     * 'ORDERED': 発注済み
     * 'CANCELED': キャンセル
