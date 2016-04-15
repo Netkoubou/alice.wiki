@@ -441,8 +441,8 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             department_tel:       String,   // 発注先 部門診療科の外線番号
             trader_code:          String,   // 発注先 販売元のコード
             trader_name:          String,   // 発注先 販売元の名前
-            trader_communication: String,   // 発注先への発注方法 
-            products: [{                // 発注する物品の一覧*6
+            trader_communication: String,   // 発注先への発注方法 *6
+            products: [{                // 発注する物品の一覧
                 code:      String,  // 物品のコード
                 name:      String,  // 物品の品名
                 maker:     String,  // 物品のメーカの名前
@@ -453,7 +453,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
                 state:     String,  // 個々の物品の発注の状態 *7
                 billing_amount: Int // 請求額
             }],
-            last_modified_date:    String,  // 最後に発注の状態を変更した日*5
+            last_modified_date:    String,  // 最後に発注の状態を変更した日 *5
             last_modifier_code:    String,  // 最後に発注の状態を変更したユーザのコード
             last_modifier_account: String,  // 最後に発注の状態を変更したユーザのアカウント
             completed_date:        String
@@ -479,6 +479,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
     * 'fax': FAX で発注
     * 'tel': 電話で発注
     * 'email': e-mail で発注
+    * 'none': 発注は不要
 7. 以下の何れかの値を取る
     * 'UNORDERED': 未発注
     * 'ORDERED': 発注済み
@@ -1346,7 +1347,7 @@ DB に登録されている販売元を全て返す。
             tel:           String,  // 販売元の電話番号
             fax:           String,  // 販売元の FAX 番号
             email:         String,  // 販売元の E-Mail アドレス
-            communication: String   // 発注方法
+            communication: String   // 発注方法*3
         }]
     }
 
@@ -1355,7 +1356,11 @@ DB に登録されている販売元を全て返す。
     * 1-244: 予約
     * 255: サーバエラー
 2. 成功しなかった場合には不要
-
+3. 以下の何れかの値を取る
+    * 'fax': FAX で発注
+    * 'tel': 電話で発注
+    * 'email': e-mail で発注
+    * 'none': 発注は不要
 
 ### 動作
 
@@ -1403,15 +1408,21 @@ DB に登録されている販売元を全て返す。
             tel:           String,   // 販売元の電話番号
             fax:           String,   // 販売元の FAX 番号
             email:         String,   // 販売元の E-Mail アドレス
-            communication: String,   // 発注方法
+            communication: String,   // 発注方法*1
         }
     }
+
+1. 以下の何れかの値を取る
+    * 'fax': FAX で発注
+    * 'tel': 電話で発注
+    * 'email': e-mail で発注
+    * 'none': 発注は不要
 
 
 ### 出力
     {
         status: Int,    // *1
-        code:   String  // 登録時に付与されたユニークなコード
+        code:   String  // 登録時に付与されたユニークなコード*2
     }
 
 1. 以下の何れかの値を取る
@@ -1470,10 +1481,15 @@ DB に登録されている販売元を全て返す。
             tel:           String,  // 販売元の電話番号
             fax:           String,  // 販売元の FAX 番号
             email:         String,  // 販売元の E-Mail アドレス
-            communication: String,  // 発注方法
+            communication: String,  // 発注方法*1
         }
     }
 
+1. 以下の何れかの値を取る
+    * 'fax': FAX で発注
+    * 'tel': 電話で発注
+    * 'email': e-mail で発注
+    * 'none': 発注は不要
 
 ### 出力
     {
