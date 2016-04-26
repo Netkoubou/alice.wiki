@@ -222,6 +222,7 @@ order_type が URGENCY_ORDER で、且つログインしているユーザが pr
             max_price: Float,       // 発注候補である物品の発注単価の最高値
             trader_code: String,    // 発注候補である物品の販売元のコード
             trader_name: String     // 発注候補である物品の販売元の名前 (表示用)
+            trader_communication: String    // 発注方法*3
         }]
     }
 
@@ -231,6 +232,11 @@ order_type が URGENCY_ORDER で、且つログインしているユーザが pr
     * 255: サーバエラー
 
 2. 成功しなかった場合には不要
+3. 以下の何れかの値を取る
+    * 'fax': FAX で発注
+    * 'tel': 電話で発注
+    * 'email': メールで発注
+    * 'none': そもそも発注の必要がない (在庫から配布する場合など)
 
 
 ### 動作
