@@ -12,6 +12,7 @@
 * [getFooterMessage](#getFooterMessage)
 * [pickMenuItemsToApplyCost](#pickMenuItemsToApplyCost)
 * [bookCost](#bookCost)
+* [updateCost](#updateCost)
 * [lookupCosts](#lookupCosts)
 * [fixCost](#fixCost)
 * [tellAvailableDepartments](#tellAvailableDepartments)
@@ -721,6 +722,47 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 ### 動作
 
 説明するまでもないので割愛。
+
+
+# <a name="updateCost">updateCost
+### 概要
+
+経費の精算申請を更新する。
+
+### 入力 - POST
+
+    {
+        cost_code:          String, // 経費の精算申請の起案番号
+        department_code:    String, // 経費の請求先となる部門診療科
+        account_title_code: String, // 勘定科目
+        cost_remark:        String, // 備考・連絡欄
+        breakdowns: [{
+            article:  String,   // 経費で購入した品目
+            date:     String,   // 品目を購入した日付 *1
+            quantity: Int,      // 購入した品目の個数
+            price:    Int,      // 購入した品目の単価
+            note:     String    // 摘要 / 備考
+        }]
+    }
+
+1. フォーマットは YYYY/MM/DD
+
+
+### 出力
+
+    {
+        status:    Int,     // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+### 動作
+
+説明するまでもないので割愛。
+
 
 
 # <a name="lookupCosts">lookupCosts
