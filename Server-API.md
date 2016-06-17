@@ -733,7 +733,6 @@ pickMenuItemsForSearchPane と異なり、ログインしているユーザが S
 
     {
         cost_code:          String, // 経費の精算申請の起案番号
-        department_code:    String, // 経費の請求先となる部門診療科
         account_title_code: String, // 勘定科目
         cost_remark:        String, // 備考・連絡欄
         breakdowns: [{
