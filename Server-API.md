@@ -422,6 +422,7 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             is_approving:  Bool,    // 発注が承認待ち
             is_approved:   Bool,    // 発注は承認済み
             is_nullified:  Bool,    // 発注は無効
+            is_vacant:     Bool,    // 発注は消去済み (欠番)
             is_completed:  Bool     // 発注は完了
         }
     }
@@ -463,7 +464,8 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             last_modified_date:    String,  // 最後に発注の状態を変更した日 *5
             last_modifier_code:    String,  // 最後に発注の状態を変更したユーザのコード
             last_modifier_account: String,  // 最後に発注の状態を変更したユーザのアカウント
-            completed_date:        String
+            completed_date:        String,
+            is_alive:              Bool     // この発注は消去されていない
         }],
     }
 
