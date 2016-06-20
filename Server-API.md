@@ -425,7 +425,8 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             is_vacant:     Bool,    // 発注は消去済み (欠番)
             is_completed:  Bool     // 発注は完了
         },
-        order_code:  String     // 発注の起案番号 (の文字列の一部)
+        order_code:  String,    // 発注の起案番号 (の文字列の一部)
+        trader_code: String     // 発注先 販売元のコード
     }
 
 
@@ -503,7 +504,9 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
 
 1. ログインしているユーザが取り扱うことができ、
 2. 且つ起案日が start_date と end_date の間で、
-3. 更に state で真となっている何れかの状態である
+3. 更に state で真となっている何れかの状態であり、
+4. 発注の起案番号に order_code の文字列を含み (order_code が空文字列でない場合)
+5. trader_code が示す販売元が発注先である (trader_code が空文字列でない場合)
 
 
 # <a name="changeOrderState">changeOrderState
