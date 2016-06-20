@@ -424,7 +424,8 @@ order_code で識別される発注の、発注物品一覧 (products) 以外の
             is_nullified:  Bool,    // 発注は無効
             is_vacant:     Bool,    // 発注は消去済み (欠番)
             is_completed:  Bool     // 発注は完了
-        }
+        },
+        order_code:  String     // 発注の起案番号 (の文字列の一部)
     }
 
 
