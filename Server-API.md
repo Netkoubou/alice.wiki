@@ -34,6 +34,8 @@
 * [collectBudgetsAndIncomes](#collectBudgetsAndIncomes)
 * [bookBudgetsAndIncomes](#bookBudgetsAndIncomes)
 * [computeOutgoes](#computeOutgoes)
+* [generateCSVs](#generateCSVs)
+* [downloadCSVs](#downloadCSVs)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -1729,3 +1731,51 @@ code で識別される項目 (部門診療科、品目若しくは販売元の�
 そうでない場合、ログインしているユーザの所属している部門診療科のデータだけが返る。
 
 その他は、自明なので割愛。
+
+
+# <a name="generateCSVs">generateCSVs
+
+### 概要
+
+サーバに、その時点での DB の (一部のデータの) CSV のアーカイブ (tgz ファイル) を新規に生成する。
+
+### 入力 - GET
+
+なし
+
+
+### 出力
+    {
+        status: Int // *1
+    }
+
+1. 以下の何れかの値を取る
+    * 0: 成功
+    * 1-254: 予約
+    * 255: サーバエラー
+
+### 動作
+
+説明するまでもないので割愛。
+
+
+# <a name="downloadCSVs">downloadsCSVs
+
+### 概要
+
+generateCSVs で生成した CSV のアーカイブ csvs.tgz をダウンロードする。
+
+
+### 入力 - GET
+
+なし
+
+
+### 出力
+
+ファイル
+
+
+### 動作
+
+説明するまでもないので割愛。
