@@ -35,7 +35,7 @@
 * [bookBudgetsAndIncomes](#bookBudgetsAndIncomes)
 * [computeOutgoes](#computeOutgoes)
 * [generateCSVs](#generateCSVs)
-* [downloadCSVs](#downloadCSVs)
+* [csvs.tgz](#csvs.tgz)
 
 # <a name="authenticateUser">authenticateUser
 ### 概要
@@ -1759,11 +1759,11 @@ code で識別される項目 (部門診療科、品目若しくは販売元の�
 説明するまでもないので割愛。
 
 
-# <a name="downloadCSVs">downloadsCSVs
+# <a name="csvs.tgz">csvs.tgz
 
 ### 概要
 
-generateCSVs で生成した CSV のアーカイブ csvs.tgz をダウンロードする。
+generateCSVs で生成した CSV のアーカイブ ファイルcsvs.tgz をダウンロードする。
 
 
 ### 入力 - GET
