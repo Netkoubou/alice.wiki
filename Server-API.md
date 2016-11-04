@@ -216,7 +216,8 @@ order_type が URGENCY_ORDER で、且つログインしているユーザが pr
 
     {
         status: Int,                // *1
-        candidates: [{              // *2
+        reason: String,             // *2 正規表現誤りの理由
+        candidates: [{              // *3
             product_code: String,   // 発注候補である物品のコード
             product_name: String,   // 発注候補である物品の品名 (表示用)
             maker: String,          // 発注候補である物品のメーカ (表示用)
@@ -225,17 +226,20 @@ order_type が URGENCY_ORDER で、且つログインしているユーザが pr
             max_price: Float,       // 発注候補である物品の発注単価の最高値
             trader_code: String,    // 発注候補である物品の販売元のコード
             trader_name: String     // 発注候補である物品の販売元の名前 (表示用)
-            trader_communication: String    // 発注方法*3
+            trader_communication: String    // 発注方法*4
         }]
     }
 
 1. 以下の何れかの値を取る
     * 0: 成功
-    * 1-254: 予約
+    * 1: 予約
+    * 2: 正規表現誤り
+    * 3-254: 予約
     * 255: サーバエラー
 
-2. 成功しなかった場合には不要
-3. 以下の何れかの値を取る
+2. 正規表現に誤りがない場合 (status != 2) は不要
+3. 失敗時 (status != 0) は不要
+4. 以下の何れかの値を取る
     * 'fax': FAX で発注
     * 'tel': 電話で発注
     * 'email': メールで発注
