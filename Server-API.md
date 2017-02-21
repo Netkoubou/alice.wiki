@@ -1725,8 +1725,8 @@ code で識別される項目 (部門診療科、品目若しくは販売元の�
             department_code: String,    // 部門診療科のコード
             department_name: String,    // 部門診療科の名前
             outgoes:         [{         // *3
-                order: Int,
-                cost   Int
+                orders: Int,
+                costs   Int
             }]
         }]
     }
